@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="uz"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SHERRY AI TEACHER — AI Mentor</title><script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:16px;background:radial-gradient(circle at top,#18395f,#081426 65%);font-family:Arial,sans-serif;color:#f5f8ff}main{max-width:620px;margin:auto}.logo{text-align:center;font-size:36px;margin:10px 0 4px}h1{text-align:center;font-size:22px;margin:0}.sub{text-align:center;color:#a9bdd5;font-size:13px;margin:8px 0 16px}.panel{background:#13243bf2;border:1px solid #29415f;border-radius:16px;padding:14px;margin:12px 0}.notice{font-size:12px;color:#a9bdd5;line-height:1.5}.chat{height:55vh;min-height:300px;max-height:600px;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:4px}.bubble{max-width:88%;padding:11px 13px;border-radius:14px;white-space:pre-wrap;line-height:1.5;font-size:14px;overflow-wrap:anywhere}.user{align-self:flex-end;background:#18538a}.model{align-self:flex-start;background:#0b1b30;border:1px solid #29415f}.composer{display:flex;gap:8px;margin-top:12px}textarea{flex:1;min-width:0;resize:vertical;min-height:48px;max-height:130px;border-radius:12px;border:1px solid #36516f;background:#0b1b30;color:white;padding:12px;font:14px Arial}button{border:0;border-radius:12px;padding:0 17px;background:linear-gradient(90deg,#168de0,#635ce8);color:white;font-weight:bold;font-size:14px;cursor:pointer}button:disabled{opacity:.5}.status{font-size:12px;color:#ffdc94;min-height:18px;margin-top:8px}.back{display:block;text-align:center;text-decoration:none;color:#cde6ff;padding:12px}.quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.quick button{padding:9px 11px;background:#263b58}.hidden{display:none!important}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:16px;background:radial-gradient(circle at top,#18395f,#081426 65%);font-family:Arial,sans-serif;color:#f5f8ff}main{max-width:620px;margin:auto}.logo{text-align:center;font-size:36px;margin:10px 0 4px}h1{text-align:center;font-size:22px;margin:0}.sub{text-align:center;color:#a9bdd5;font-size:13px;margin:8px 0 16px}.panel{background:#13243bf2;border:1px solid #29415f;border-radius:16px;padding:14px;margin:12px 0}.notice{font-size:12px;color:#a9bdd5;line-height:1.5}.chat{height:55vh;min-height:300px;max-height:600px;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:4px}.bubble{max-width:88%;padding:11px 13px;border-radius:14px;white-space:pre-wrap;line-height:1.5;font-size:14px;overflow-wrap:anywhere}.user{align-self:flex-end;background:#18538a}.model{align-self:flex-start;background:#0b1b30;border:1px solid #29415f}.composer{display:flex;gap:8px;margin-top:12px;align-items:stretch}.voice-btn{min-width:50px;padding:0 12px;background:#24466a;font-size:19px}.voice-btn.active{background:#a33b4a}.bubble-tools{display:flex;gap:6px;margin-top:7px}.bubble-tools button{padding:6px 9px;background:#263b58;font-size:12px}.voice-help{font-size:11px;color:#9db4ce;margin-top:7px;line-height:1.45}textarea{flex:1;min-width:0;resize:vertical;min-height:48px;max-height:130px;border-radius:12px;border:1px solid #36516f;background:#0b1b30;color:white;padding:12px;font:14px Arial}button{border:0;border-radius:12px;padding:0 17px;background:linear-gradient(90deg,#168de0,#635ce8);color:white;font-weight:bold;font-size:14px;cursor:pointer}button:disabled{opacity:.5}.status{font-size:12px;color:#ffdc94;min-height:18px;margin-top:8px}.back{display:block;text-align:center;text-decoration:none;color:#cde6ff;padding:12px}.quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.quick button{padding:9px 11px;background:#263b58}.hidden{display:none!important}
 .language-switch{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin:14px auto 18px}.language-switch button{width:auto;flex:1;min-width:92px;margin:0;padding:10px 8px;border:1px solid #36516f;border-radius:11px;background:#0d1b2e;color:#d9eaff;font-size:13px;font-weight:bold;cursor:pointer}.language-switch button.active{background:linear-gradient(90deg,#168de0,#635ce8);border-color:#70c6ff;color:#fff}</style></head><body><main><div class="logo">✦</div><h1>SHERRY AI TEACHER</h1><p class="sub">Gemini bilan ishlaydigan shaxsiy AI mentor</p><div class="language-switch" id="languageSwitch" aria-label="Dars tilini tanlang"><button type="button" data-language="english">🇺🇸 English</button><button type="button" data-language="turkish">🇹🇷 Türkçe</button><button type="button" data-language="russian">🇷🇺 Русский</button></div>
 <section class="panel"><div class="notice">Mentor siz tanlagan til va darajaga mos javob beradi. Xatolaringizni muloyim tushuntiradi. Suhbat matni AI javobi uchun Google Gemini xizmatiga yuboriladi.</div><div class="quick"><button type="button" data-prompt="O‘zimni tanishtirishni o‘rgating.">O‘zimni tanishtirish</button><button type="button" data-prompt="Bugun men bilan tanlangan til bo‘yicha mashq qiling.">Darsni boshlash</button><button type="button" data-prompt="Menga 5 ta yangi so‘z o‘rgating va so‘ng test qiling.">5 ta yangi so‘z</button></div></section>
-<section class="panel"><div id="chat" class="chat"><div class="bubble model">Assalomu alaykum! Men SHERRY AI TEACHER mentoriman. Qaysi mavzuda mashq qilamiz?</div></div><div class="composer"><textarea id="message" maxlength="2000" placeholder="Xabaringizni yozing..."></textarea><button id="send">Yuborish</button></div><div id="status" class="status"></div></section>
+<section class="panel"><div id="chat" class="chat"><div class="bubble model">Assalomu alaykum! Men SHERRY AI TEACHER mentoriman. Qaysi mavzuda mashq qilamiz?</div></div><div class="composer"><button id="mic" class="voice-btn" type="button" title="Ovoz bilan yozish" aria-label="Ovoz bilan yozish">🎙️</button><textarea id="message" maxlength="2000" placeholder="Xabaringizni yozing yoki mikrofonni bosing..."></textarea><button id="send">Yuborish</button></div><div class="voice-help">🎙️ Mikrofon: gapiring, matn avtomatik yoziladi, keyin “Yuborish”ni bosing. 🔊 Mentor javobini ovoz chiqarib eshitish uchun javob ostidagi tugmani bosing.</div><div id="status" class="status"></div></section>
 <a class="back" href="student.html?v=20261207f">← O‘quvchi kabinetiga qaytish</a></main>
 <script>
 const tg=window.Telegram?.WebApp;if(tg){tg.ready();tg.expand();}
@@ -15,8 +15,41 @@ function setChosenLanguage(lang){if(!["english","turkish","russian"].includes(la
 function setupLanguageSwitch(fallback="english"){const current=getChosenLanguage(fallback);setChosenLanguage(current);document.querySelectorAll("[data-language]").forEach(b=>b.addEventListener("click",()=>{const next=b.dataset.language;if(next===getChosenLanguage(fallback))return;setChosenLanguage(next);location.reload();}));return current;}
 const activeLanguage=setupLanguageSwitch("english");
 const API="https://stqhjvahxmxttmpsghhc.supabase.co/functions/v1/ai-chat",KEY="sb_publishable_0j2ivGZqcexklMmRUDrhxg__3bO6KXt";
-const $=id=>document.getElementById(id);const history=[];let busy=false;
-function bubble(text,role){const d=document.createElement("div");d.className="bubble "+(role==="user"?"user":"model");d.textContent=text;$("chat").append(d);$("chat").scrollTop=$("chat").scrollHeight;}
+const $=id=>document.getElementById(id);const history=[];let busy=false;let recognition=null;let listening=false;let lastSpoken="";
+function speakText(text){
+ if(!("speechSynthesis" in window)){ $("status").textContent="Bu brauzer ovoz chiqarib o‘qishni qo‘llamaydi. Chrome brauzerida ochib ko‘ring."; return; }
+ window.speechSynthesis.cancel();
+ const utterance=new SpeechSynthesisUtterance(text);
+ utterance.lang=activeLanguage==="english"?"en-US":activeLanguage==="turkish"?"tr-TR":"ru-RU";
+ utterance.rate=0.88;utterance.pitch=1;
+ const voices=window.speechSynthesis.getVoices();
+ const prefix=utterance.lang.toLowerCase().split("-")[0];
+ const voice=voices.find(v=>v.lang.toLowerCase()===utterance.lang.toLowerCase())||voices.find(v=>v.lang.toLowerCase().startsWith(prefix));
+ if(voice)utterance.voice=voice;
+ utterance.onerror=()=>{$("status").textContent="Ovoz ijrosi ishlamadi. Brauzer ovoz sozlamalarini tekshiring.";};
+ window.speechSynthesis.speak(utterance);
+}
+function bubble(text,role){
+ const d=document.createElement("div");d.className="bubble "+(role==="user"?"user":"model");
+ const body=document.createElement("div");body.textContent=text;d.append(body);
+ if(role!=="user"){
+  const tools=document.createElement("div");tools.className="bubble-tools";
+  const play=document.createElement("button");play.type="button";play.textContent="🔊 Ovozli eshitish";play.onclick=()=>speakText(text);
+  const stop=document.createElement("button");stop.type="button";stop.textContent="⏹ To‘xtatish";stop.onclick=()=>window.speechSynthesis?.cancel();
+  tools.append(play,stop);d.append(tools);
+ }
+ $("chat").append(d);$("chat").scrollTop=$("chat").scrollHeight;
+}
+function setupMicrophone(){
+ const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SpeechRecognition){$("mic").disabled=true;$("mic").title="Bu brauzer mikrofon orqali nutqni matnga aylantirishni qo‘llamaydi";$("status").textContent="Ovoz bilan yozish bu brauzerda mavjud emas. Google Chrome brauzerida sinab ko‘ring.";return;}
+ recognition=new SpeechRecognition();recognition.lang=activeLanguage==="english"?"en-US":activeLanguage==="turkish"?"tr-TR":"ru-RU";recognition.continuous=false;recognition.interimResults=true;
+ recognition.onstart=()=>{listening=true;$("mic").classList.add("active");$("mic").textContent="⏹";$("status").textContent="Tinglayapman… Gapiring.";};
+ recognition.onresult=e=>{let finalText="",interim="";for(let i=e.resultIndex;i<e.results.length;i++){const part=e.results[i][0].transcript;if(e.results[i].isFinal)finalText+=part;else interim+=part;}if(finalText)$("message").value=($("message").value+" "+finalText).trim();else if(interim)$("status").textContent="Eshitildi: "+interim;};
+ recognition.onerror=e=>{$("status").textContent=e.error==="not-allowed"?"Mikrofonga ruxsat berilmadi. Brauzer sozlamasidan mikrofonni yoqing.":"Mikrofon xatosi: "+e.error;};
+ recognition.onend=()=>{listening=false;$("mic").classList.remove("active");$("mic").textContent="🎙️";if($("status").textContent==="Tinglayapman… Gapiring.")$("status").textContent=$("message").value?"Nutq matnga aylantirildi. Yuborishingiz mumkin.":"";};
+ $("mic").onclick=()=>{if(listening){recognition.stop();return;}try{recognition.lang=activeLanguage==="english"?"en-US":activeLanguage==="turkish"?"tr-TR":"ru-RU";recognition.start();}catch(e){$("status").textContent="Mikrofonni qayta ishga tushirish uchun biroz kuting.";}};
+}
 async function send(text){
  text=(text||"").trim();if(!text||busy)return;
  if(!tg?.initData){$("status").textContent="Telegram bot ichidan oching.";return;}
@@ -37,6 +70,6 @@ async function send(text){
   clearTimeout(timeout);clearTimeout(waitHint);busy=false;$("send").disabled=false;$("message").focus();
  }
 }
-$("send").onclick=()=>send($("message").value);$("message").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send($("message").value);}});
+setupMicrophone();\n$("send").onclick=()=>send($("message").value);$("message").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send($("message").value);}});
 document.querySelectorAll("[data-prompt]").forEach(b=>b.onclick=()=>send(b.dataset.prompt));
 </script></body></html>
