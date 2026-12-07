@@ -107,7 +107,7 @@
     button:disabled { opacity: .5; cursor: not-allowed; }
 
     #adminButton {
-      display: none;
+      display: block;
       margin-bottom: 22px;
       background: linear-gradient(90deg, #b7791f, #e0a526);
       color: #101827;
@@ -217,26 +217,8 @@
     tg.expand();
   }
 
-  // ADMIN TUGMASI FAQAT ADMIN UCHUN
+  // Tugma ko‘rinadi, lekin haqiqiy admin ruxsatini server tekshiradi.
   const adminButton = document.getElementById("adminButton");
-
-  // Telegram ayrim holatlarda initDataUnsafe.user ni kechroq beradi.
-  // Shu sababli imzolangan initData ichidagi user maydonini ham tekshiramiz.
-  let telegramUserId = tg?.initDataUnsafe?.user?.id ?? null;
-
-  if (!telegramUserId && tg?.initData) {
-    try {
-      const params = new URLSearchParams(tg.initData);
-      const userData = params.get("user");
-      if (userData) telegramUserId = JSON.parse(userData).id;
-    } catch (error) {
-      console.warn("Telegram user ma’lumotini o‘qib bo‘lmadi.");
-    }
-  }
-
-  if (telegramUserId != null && String(telegramUserId) === ADMIN_TELEGRAM_ID) {
-    adminButton.style.display = "block";
-  }
 
   adminButton.addEventListener("click", () => {
     if (!tg || !tg.initData) {
