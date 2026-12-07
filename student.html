@@ -23,7 +23,7 @@ button.secondary{background:#263b58;color:#e1ebfa}a.action{display:block;width:1
  <div class="logo">✦</div>
  <h1>SHERRY AI TEACHER</h1>
  <p class="sub">Sizning shaxsiy o‘quv kabinetingiz</p>
- <div class="language-switch" id="languageSwitch" aria-label="Dars tilini tanlang"><button type="button" data-language="english">🇺🇸 English</button><button type="button" data-language="turkish">🇹🇷 Türkçe</button><button type="button" data-language="russian">🇷🇺 Русский</button></div>
+ <div class="language-switch hidden" id="languageSwitch" aria-label="Dars tilini tanlang"><button type="button" data-language="english">🇺🇸 English</button><button type="button" data-language="turkish">🇹🇷 Türkçe</button><button type="button" data-language="russian">🇷🇺 Русский</button></div>
  <section id="loading" class="panel"><div class="status wait">Kabinet ma’lumotlari tekshirilmoqda…</div></section>
  <section id="dashboard" class="panel hidden">
   <div class="eyebrow">O‘quvchi kabineti</div>
@@ -80,6 +80,7 @@ async function load(){
   }
   if(data.status==="approved"&&data.student){
    const s=data.student;
+   $("languageSwitch").classList.remove("hidden");
    const activeLanguage=setupLanguageSwitch(s.language);
    $("studentName").textContent="Xush kelibsiz, "+(s.full_name||"o‘quvchi")+"!";
    $("studentLanguage").textContent=languageNames[activeLanguage]||"Til belgilanmagan";
