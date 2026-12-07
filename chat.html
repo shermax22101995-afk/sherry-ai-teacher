@@ -70,6 +70,7 @@ async function send(text){
   clearTimeout(timeout);clearTimeout(waitHint);busy=false;$("send").disabled=false;$("message").focus();
  }
 }
-setupMicrophone();\n$("send").onclick=()=>send($("message").value);$("message").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send($("message").value);}});
+setupMicrophone();
+$("send").onclick=()=>send($("message").value);$("message").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send($("message").value);}});
 document.querySelectorAll("[data-prompt]").forEach(b=>b.onclick=()=>send(b.dataset.prompt));
 </script></body></html>
