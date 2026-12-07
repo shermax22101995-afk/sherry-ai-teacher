@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SHERRY AI TEACHER — O‘quvchi kabineti</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{color-scheme:dark;--bg:#081426;--panel:#13243b;--line:#29415f;--muted:#a9bdd5;--text:#f5f8ff;--blue:#329bea;--green:#25c997}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:22px 16px;background:radial-gradient(circle at top,#18395f,#081426 62%);font-family:Arial,sans-serif;color:var(--text)}
+main{max-width:520px;margin:auto}.logo{text-align:center;font-size:42px;margin:22px 0 8px}h1{text-align:center;font-size:24px;margin:0}.sub{text-align:center;color:var(--muted);font-size:14px;margin:9px 0 25px}
+.panel{background:rgba(19,36,59,.94);border:1px solid var(--line);border-radius:18px;padding:20px;margin:14px 0;box-shadow:0 14px 40px #0003}
+.eyebrow{color:#7fc4ff;text-transform:uppercase;font-size:11px;letter-spacing:1.3px;font-weight:bold}
+.name{font-size:22px;font-weight:bold;margin:9px 0 17px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.item{background:#0d1b2e;border:1px solid #263d59;border-radius:12px;padding:13px}.item span{display:block;color:var(--muted);font-size:12px;margin-bottom:7px}.item b{font-size:15px}
+.status{padding:15px;border-radius:13px;background:#123b35;color:#9af0d6;line-height:1.6}.status.wait{background:#423719;color:#ffe29a}.status.error{background:#472432;color:#ffb8c4}
+button{width:100%;border:0;border-radius:12px;padding:15px;margin-top:12px;background:linear-gradient(90deg,#168de0,#635ce8);color:white;font-size:15px;font-weight:bold;cursor:pointer}
+button.secondary{background:#263b58;color:#e1ebfa}.small{text-align:center;color:#8196b1;font-size:12px;line-height:1.6;margin-top:22px}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<main>
+ <div class="logo">✦</div>
+ <h1>SHERRY AI TEACHER</h1>
+ <p class="sub">Sizning shaxsiy o‘quv kabinetingiz</p>
+ <section id="loading" class="panel"><div class="status wait">Kabinet ma’lumotlari tekshirilmoqda…</div></section>
+ <section id="dashboard" class="panel hidden">
+  <div class="eyebrow">O‘quvchi kabineti</div>
+  <div class="name" id="studentName">Xush kelibsiz!</div>
+  <div class="grid">
+   <div class="item"><span>O‘rganilayotgan til</span><b id="studentLanguage">—</b></div>
+   <div class="item"><span>Hozirgi daraja</span><b id="studentLevel">Aniqlanmagan</b></div>
+   <div class="item"><span>Street Mentor</span><b id="studentMode">O‘chiq</b></div>
+   <div class="item"><span>Kunlik reja</span><b>30 daqiqa</b></div>
+  </div>
+  <div class="status" style="margin-top:15px">🎓 Ro‘yxatdan o‘tishingiz tasdiqlangan. Keyingi qadam — bilim darajangizni aniqlash va sizga mos individual darslarni boshlash.</div>
+  <button id="testButton" type="button">Darajani aniqlash testiga o‘tish</button>
+  <p class="small">Daraja aniqlash testi keyingi yangilanishda faollashtiriladi. Hozircha kabinet va tasdiqlangan profilingiz tayyor.</p>
+ </section>
+ <section id="messagePanel" class="panel hidden"><div id="message" class="status"></div><button class="secondary" onclick="location.href='index.html'">Bosh sahifaga qaytish</button></section>
+ <p class="small">SHERRY AI TEACHER © 2026</p>
+</main>
+<script>
+const tg=window.Telegram?.WebApp;
+const API="https://stqhjvahxmxttmpsghhc.supabase.co/functions/v1/student-portal";
+const KEY="sb_publishable_0j2ivGZqcexklMmRUDrhxg__3bO6KXt";
+if(tg){tg.ready();tg.expand();}
+const $=id=>document.getElementById(id);
+const langs={english:"🇺🇸 English Mentor",turkish:"🇹🇷 Turkish Mentor",russian:"🇷🇺 Russian Mentor"};
+function showMessage(text,type="wait"){$("loading").classList.add("hidden");$("dashboard").classList.add("hidden");$("messagePanel").classList.remove("hidden");$("message").className="status "+type;$("message").textContent=text;}
+async function load(){
+ if(!tg?.initData){showMessage("Kabinetga kirish uchun SHERRY AI TEACHER botini Telegram ichida oching.","error");return;}
+ try{
+  const response=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json","apikey":KEY},body:JSON.stringify({initData:tg.initData})});
+  const data=await response.json();
+  if(!response.ok){
+   const messages={blocked:"Hisobingiz bloklangan. Administrator bilan bog‘laning.",};
+   showMessage(messages[data.status]||data.error||"Kabinetni ochib bo‘lmadi.","error");return;
+  }
+  if(data.status==="approved"&&data.student){
+   const s=data.student;
+   $("studentName").textContent="Xush kelibsiz, "+(s.full_name||"o‘quvchi")+"!";
+   $("studentLanguage").textContent=langs[s.language]||"Til belgilanmagan";
+   $("studentLevel").textContent=s.current_level&&s.current_level!=="unknown"?s.current_level:"Test kutilmoqda";
+   $("studentMode").textContent=s.playful_mode?"Yoqilgan":"O‘chiq";
+   $("loading").classList.add("hidden");$("dashboard").classList.remove("hidden");return;
+  }
+  if(data.status==="pending")showMessage("Arizangiz admin tasdig‘ini kutmoqda. Tasdiqlangach, o‘quvchi kabinetingiz ochiladi.");
+  else if(data.status==="rejected")showMessage("Arizangiz rad etilgan. Batafsil ma’lumot uchun administrator bilan bog‘laning.","error");
+  else showMessage("Siz hali ro‘yxatdan o‘tmagansiz. Avval bosh sahifadan ariza yuboring.","error");
+ }catch(e){showMessage("Server bilan aloqa o‘rnatilmadi. Internetni tekshirib qayta urinib ko‘ring.","error");}
+}
+$("testButton").addEventListener("click",()=>alert("Darajani aniqlash testi keyingi bosqichda ulanadi."));
+load();
+</script>
+</body>
+</html>
