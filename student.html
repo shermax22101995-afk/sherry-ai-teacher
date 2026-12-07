@@ -14,7 +14,7 @@ main{max-width:520px;margin:auto}.logo{text-align:center;font-size:42px;margin:2
 .name{font-size:22px;font-weight:bold;margin:9px 0 17px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.item{background:#0d1b2e;border:1px solid #263d59;border-radius:12px;padding:13px}.item span{display:block;color:var(--muted);font-size:12px;margin-bottom:7px}.item b{font-size:15px}
 .status{padding:15px;border-radius:13px;background:#123b35;color:#9af0d6;line-height:1.6}.status.wait{background:#423719;color:#ffe29a}.status.error{background:#472432;color:#ffb8c4}
 button{width:100%;border:0;border-radius:12px;padding:15px;margin-top:12px;background:linear-gradient(90deg,#168de0,#635ce8);color:white;font-size:15px;font-weight:bold;cursor:pointer}
-button.secondary{background:#263b58;color:#e1ebfa}.small{text-align:center;color:#8196b1;font-size:12px;line-height:1.6;margin-top:22px}
+button.secondary{background:#263b58;color:#e1ebfa}a.action{display:block;width:100%;box-sizing:border-box;text-decoration:none;text-align:center;border-radius:12px;padding:15px;margin-top:12px;background:#263b58;color:#e1ebfa;font-size:15px;font-weight:bold;cursor:pointer}a.action:active{opacity:.75}.small{text-align:center;color:#8196b1;font-size:12px;line-height:1.6;margin-top:22px}
 .hidden{display:none!important}
 </style>
 </head>
@@ -45,9 +45,9 @@ button.secondary{background:#263b58;color:#e1ebfa}.small{text-align:center;color
    <p class="small">Har kuni oz-ozdan, lekin muntazam mashq qiling. Ovozli mashqlar qurilmangiz brauzer imkoniyatlariga bog‘liq.</p>
   </div>
   <div class="status" style="margin-top:15px">🎓 Ro‘yxatdan o‘tishingiz tasdiqlangan. Keyingi qadam — bilim darajangizni aniqlash va sizga mos individual darslarni boshlash.</div>
-  <button id="testButton" type="button">Darajani aniqlash testiga o‘tish</button>
-  <button id="lessonButton" class="secondary" type="button">📚 Bugungi individual darsni boshlash</button>
-  <button id="reviewButton" class="secondary" type="button">🧠 Xatolarimni takrorlash</button>
+  <a class="action" href="placement.html?v=20261207c">Darajani aniqlash testiga o‘tish</a>
+  <a class="action" href="lesson.html?v=20261207c">📚 Bugungi individual darsni boshlash</a>
+  <a class="action" href="lesson.html?mode=review&v=20261207c">🧠 Xatolarimni takrorlash</a>
   <div class="status wait" id="memorySummary" style="margin-top:14px">AI Ustoz xotirasi yuklanmoqda…</div>
   <p class="small">12 ta savol orqali dastlabki til darajangiz aniqlanadi. Natija profilingizga saqlanadi.</p>
  </section>
@@ -86,9 +86,6 @@ async function load(){
   else showMessage("Siz hali ro‘yxatdan o‘tmagansiz. Avval bosh sahifadan ariza yuboring.","error");
  }catch(e){showMessage("Server bilan aloqa o‘rnatilmadi. Internetni tekshirib qayta urinib ko‘ring.","error");}
 }
-$("testButton").addEventListener("click",()=>{location.href="placement.html";});
-$("lessonButton").addEventListener("click",()=>{location.href="lesson.html?v=20261207b";});
-$("reviewButton").addEventListener("click",()=>{location.href="lesson.html?mode=review&v=20261207b";});
 async function loadTeacherMemory(){try{const r=await fetch(TEACHER_API,{method:"POST",headers:{"Content-Type":"application/json","apikey":KEY},body:JSON.stringify({action:"dashboard",initData:tg.initData})});const d=await r.json();if(!r.ok)throw new Error();const n=d.weaknesses?.length||0;const done=d.lessons_completed||0;$("memorySummary").textContent=n?`🧠 AI Ustoz ${n} ta takrorlash kerak bo‘lgan xatoni eslab qoldi. Darslar: ${done}. Keyingi mashqda shu mavzular qaytariladi.`:`🧠 AI Ustoz xotirasi faol. Hozircha takrorlanadigan xatolar aniqlanmadi. Darslar: ${done}.`;}catch(e){$("memorySummary").textContent="🧠 AI Ustoz xotirasi tayyor.";}}
 load();
 </script>
