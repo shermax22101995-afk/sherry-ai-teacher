@@ -14,9 +14,9 @@ main{max-width:540px;margin:auto}.logo{text-align:center;font-size:40px;margin:1
 button.primary{width:100%;padding:15px;border:0;border-radius:12px;margin-top:16px;background:linear-gradient(90deg,#168de0,#635ce8);color:white;font-size:15px;font-weight:bold;cursor:pointer}
 button:disabled{opacity:.4;cursor:not-allowed}.muted{color:#a9bdd5;font-size:12px;line-height:1.6;text-align:center;margin-top:18px}.hidden{display:none!important}
 .result{text-align:center}.score{font-size:42px;font-weight:bold;margin:18px 0 5px}.levelResult{font-size:34px;color:#7bd7ff;font-weight:bold;margin:12px}.note{background:#0d1b2e;padding:14px;border-radius:12px;color:#c3d5e9;line-height:1.6;font-size:13px;margin-top:16px}
-</style></head>
+.language-switch{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin:14px auto 18px}.language-switch button{width:auto;flex:1;min-width:92px;margin:0;padding:10px 8px;border:1px solid #36516f;border-radius:11px;background:#0d1b2e;color:#d9eaff;font-size:13px;font-weight:bold;cursor:pointer}.language-switch button.active{background:linear-gradient(90deg,#168de0,#635ce8);border-color:#70c6ff;color:#fff}</style></head>
 <body><main>
-<div class="logo">✦</div><h1>SHERRY AI TEACHER</h1><p class="sub">Bilim darajasini aniqlash testi</p>
+<div class="logo">✦</div><h1>SHERRY AI TEACHER</h1><p class="sub">Bilim darajasini aniqlash testi</p><div class="language-switch" id="languageSwitch" aria-label="Dars tilini tanlang"><button type="button" data-language="english">🇺🇸 English</button><button type="button" data-language="turkish">🇹🇷 Türkçe</button><button type="button" data-language="russian">🇷🇺 Русский</button></div>
 <section id="loading" class="panel"><p style="text-align:center">Test tayyorlanmoqda…</p></section>
 <section id="quiz" class="panel hidden">
  <div class="top"><span id="counter">1 / 12</span><span id="language">English Mentor</span></div>
@@ -36,6 +36,12 @@ button:disabled{opacity:.4;cursor:not-allowed}.muted{color:#a9bdd5;font-size:12p
 </main>
 <script>
 const tg=window.Telegram?.WebApp;if(tg){tg.ready();tg.expand();}
+const languageNames={english:"🇺🇸 English Mentor",turkish:"🇹🇷 Turkish Mentor",russian:"🇷🇺 Russian Mentor"};
+function languageStorageKey(){return "sherry_language_"+String(tg?.initDataUnsafe?.user?.id||"student");}
+function getChosenLanguage(fallback="english"){try{return localStorage.getItem(languageStorageKey())||fallback;}catch{return fallback;}}
+function setChosenLanguage(lang){if(!["english","turkish","russian"].includes(lang))return;try{localStorage.setItem(languageStorageKey(),lang);}catch{}document.querySelectorAll("[data-language]").forEach(b=>b.classList.toggle("active",b.dataset.language===lang));}
+function setupLanguageSwitch(fallback="english"){const current=getChosenLanguage(fallback);setChosenLanguage(current);document.querySelectorAll("[data-language]").forEach(b=>b.addEventListener("click",()=>{const next=b.dataset.language;if(next===getChosenLanguage(fallback))return;setChosenLanguage(next);location.reload();}));return current;}
+const activeLanguage=setupLanguageSwitch("english");
 const API="https://stqhjvahxmxttmpsghhc.supabase.co/functions/v1/placement-test";
 const KEY="sb_publishable_0j2ivGZqcexklMmRUDrhxg__3bO6KXt";
 const $=id=>document.getElementById(id);
@@ -43,7 +49,7 @@ let questions=[],answers=[],index=0,selected=null,language="";
 const langNames={english:"🇺🇸 English Mentor",turkish:"🇹🇷 Turkish Mentor",russian:"🇷🇺 Russian Mentor"};
 function show(id){["loading","quiz","result","error"].forEach(x=>$(x).classList.toggle("hidden",x!==id));}
 function fail(t){$("errorText").textContent=t;show("error");}
-async function call(data){const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json","apikey":KEY},body:JSON.stringify({...data,initData:tg?.initData||""})});const j=await r.json();if(!r.ok)throw new Error(j.error||"Server xatosi");return j;}
+async function call(data){const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json","apikey":KEY},body:JSON.stringify({...data,language:activeLanguage,initData:tg?.initData||""})});const j=await r.json();if(!r.ok)throw new Error(j.error||"Server xatosi");return j;}
 function render(){
  const q=questions[index];selected=null;$("next").disabled=true;$("counter").textContent=(index+1)+" / "+questions.length;$("fill").style.width=((index+1)/questions.length*100)+"%";$("level").textContent=q.level+" DARAJA";$("question").textContent=q.question;$("options").innerHTML="";
  q.options.forEach((option,i)=>{const b=document.createElement("button");b.className="option";b.textContent=String.fromCharCode(65+i)+". "+option;b.onclick=()=>{selected=i;document.querySelectorAll(".option").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");$("next").disabled=false;};$("options").appendChild(b);});
