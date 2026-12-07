@@ -16,7 +16,8 @@
 <script>
 const tg=window.Telegram?.WebApp;if(tg){tg.ready();tg.expand();}
 const API="https://stqhjvahxmxttmpsghhc.supabase.co/functions/v1/ai-teacher",KEY="sb_publishable_0j2ivGZqcexklMmRUDrhxg__3bO6KXt";const $=id=>document.getElementById(id);let lesson=null,answers=[],questionIds=[];
-const voices={english:"en-US",turkish:"tr-TR",russian:"ru-RU"};\nconst reviewMode=new URLSearchParams(location.search).get("mode")==="review";
+const voices={english:"en-US",turkish:"tr-TR",russian:"ru-RU"};
+const reviewMode=new URLSearchParams(location.search).get("mode")==="review";
 function show(id){["loading","lesson","result","error"].forEach(x=>$(x).classList.toggle("hidden",x!==id));}
 function speak(text){
  if(!("speechSynthesis" in window)||!("SpeechSynthesisUtterance" in window)){alert("Bu brauzer ovozli o‘qishni qo‘llab-quvvatlamaydi. Chrome brauzerida ochib ko‘ring.");return;}
