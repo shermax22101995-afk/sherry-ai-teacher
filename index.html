@@ -2,102 +2,343 @@
 <!DOCTYPE html>
 <html lang="uz">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#071426">
-<title>SHERRY AI TEACHER</title>
-<style>
-*{box-sizing:border-box}
-body{
- margin:0;background:#071426;color:white;
- font-family:Arial,sans-serif;padding:22px;
-}
-.app{max-width:480px;margin:auto}
-.logo{
- width:58px;height:58px;border-radius:18px;
- background:linear-gradient(135deg,#168cff,#7548ff);
- display:grid;place-items:center;font-size:28px;
- box-shadow:0 0 30px #168cff55;
-}
-h1{font-size:25px;margin:18px 0 5px}
-.sub{color:#91a6c3;font-size:14px}
-.welcome{
- margin-top:30px;padding:22px;border-radius:22px;
- background:linear-gradient(135deg,#122d50,#10213d);
- border:1px solid #24466d;
-}
-.welcome h2{margin:0 0 10px;font-size:21px}
-.welcome p{color:#b5c7df;line-height:1.6}
-.section{margin-top:30px;font-weight:bold;font-size:18px}
-.language{
- margin-top:14px;padding:18px;border-radius:18px;
- background:#10223b;border:1px solid #203d60;
- display:flex;align-items:center;gap:15px;
- cursor:pointer;transition:.2s;
-}
-.language:active{transform:scale(.98)}
-.flag{font-size:35px}
-.langname{font-size:17px;font-weight:bold}
-.detail{font-size:12px;color:#9bb0ca;margin-top:5px}
-.arrow{margin-left:auto;color:#5eb4ff;font-size:23px}
-.note{
- margin-top:28px;text-align:center;
- color:#7e94b1;font-size:12px;line-height:1.6
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SHERRY AI TEACHER</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 20px;
+      min-height: 100vh;
+      font-family: Arial, sans-serif;
+      color: white;
+      background: linear-gradient(145deg, #071426, #142b49, #080e1b);
+    }
+
+    .container {
+      max-width: 480px;
+      margin: auto;
+    }
+
+    .logo {
+      text-align: center;
+      font-size: 42px;
+      margin-top: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 27px;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #a9bdd5;
+      margin-bottom: 30px;
+      font-size: 14px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+
+    .language {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .language.selected {
+      border: 2px solid #48b8ff;
+      background: rgba(38,150,230,.17);
+    }
+
+    .flag { font-size: 32px; }
+
+    .language h3 { margin: 0 0 5px; }
+    .language p { margin: 0; color: #a9bdd5; font-size: 13px; }
+
+    .form-title {
+      margin: 25px 0 15px;
+      font-size: 19px;
+    }
+
+    input {
+      display: block;
+      width: 100%;
+      padding: 15px;
+      margin-bottom: 12px;
+      border-radius: 11px;
+      border: 1px solid #40536d;
+      background: #14243a;
+      color: white;
+      font-size: 15px;
+      outline: none;
+    }
+
+    input::placeholder { color: #a5b4c8; }
+
+    .check {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      color: #c5d4e7;
+      font-size: 13px;
+      margin: 15px 0;
+    }
+
+    .check input {
+      width: 18px;
+      height: 18px;
+      margin: 0;
+    }
+
+    button {
+      width: 100%;
+      padding: 16px;
+      border: 0;
+      border-radius: 12px;
+      color: white;
+      background: linear-gradient(90deg, #168de0, #635ce8);
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: .5;
+      cursor: not-allowed;
+    }
+
+    #message {
+      display: none;
+      margin-top: 18px;
+      padding: 15px;
+      border-radius: 12px;
+      text-align: center;
+      line-height: 1.5;
+      background: rgba(255,255,255,.1);
+    }
+
+    .footer {
+      text-align: center;
+      color: #71869f;
+      font-size: 12px;
+      margin-top: 25px;
+    }
+  </style>
 </head>
+
 <body>
-<div class="app">
- <div class="logo">✦</div>
- <h1>SHERRY AI TEACHER</h1>
- <div class="sub">Your Personal AI Language Teacher</div>
+<div class="container">
 
- <div class="welcome">
-  <h2>Kelajagingizni bugun boshlang! 🚀</h2>
-  <p>Uchta til. Shaxsiy AI ustoz. Noldan yuqori darajagacha.</p>
-  <p>O‘zingiz o‘rganmoqchi bo‘lgan tilni tanlang.</p>
- </div>
+  <div class="logo">✦</div>
+  <h1>SHERRY AI TEACHER</h1>
+  <p class="subtitle">Your personal AI language mentor</p>
 
- <div class="section">🌍 Tilni tanlang</div>
+  <h3>O‘rganmoqchi bo‘lgan tilingizni tanlang</h3>
 
- <div class="language" onclick="choose('English')">
-  <div class="flag">🇺🇸</div>
-  <div>
-   <div class="langname">English Mentor</div>
-   <div class="detail">American English · A1–C2</div>
+  <div class="card language" data-language="english">
+    <div class="flag">🇺🇸</div>
+    <div>
+      <h3>English Mentor</h3>
+      <p>American English · A1–C2</p>
+    </div>
   </div>
-  <div class="arrow">›</div>
- </div>
 
- <div class="language" onclick="choose('Turkish')">
-  <div class="flag">🇹🇷</div>
-  <div>
-   <div class="langname">Turkish Mentor</div>
-   <div class="detail">Istanbul Turkish · A1–C2</div>
+  <div class="card language" data-language="turkish">
+    <div class="flag">🇹🇷</div>
+    <div>
+      <h3>Turkish Mentor</h3>
+      <p>Istanbul Turkish · A1–C2</p>
+    </div>
   </div>
-  <div class="arrow">›</div>
- </div>
 
- <div class="language" onclick="choose('Russian')">
-  <div class="flag">🇷🇺</div>
-  <div>
-   <div class="langname">Russian Mentor</div>
-   <div class="detail">Standard Russian · A1–C2</div>
+  <div class="card language" data-language="russian">
+    <div class="flag">🇷🇺</div>
+    <div>
+      <h3>Russian Mentor</h3>
+      <p>Standard Russian · A1–C2</p>
+    </div>
   </div>
-  <div class="arrow">›</div>
- </div>
 
- <div class="note">
-  SHERRY AI TEACHER<br>
-  Learn smarter. Speak confidently.
- </div>
+  <h3 class="form-title">Ro‘yxatdan o‘tish</h3>
+
+  <form id="registrationForm">
+    <input
+      id="fullName"
+      type="text"
+      placeholder="Ism va familiyangiz"
+      maxlength="100"
+      required
+    >
+
+    <input
+      id="phone"
+      type="tel"
+      placeholder="Telefon raqamingiz (ixtiyoriy)"
+      maxlength="30"
+    >
+
+    <input
+      id="age"
+      type="number"
+      placeholder="Yoshingiz"
+      min="5"
+      max="100"
+    >
+
+    <label class="check">
+      <input type="checkbox" id="playfulMode">
+      <span>Street Mentor Mode — hazilomuz, talabchan mentor uslubi</span>
+    </label>
+
+    <button id="submitButton" type="submit">
+      Ro‘yxatdan o‘tish
+    </button>
+  </form>
+
+  <div id="message"></div>
+
+  <div class="footer">
+    SHERRY AI TEACHER © 2026
+  </div>
+
 </div>
 
 <script>
-function choose(language){
- alert(language+" Mentor tanlandi!");
-}
+  const tg = window.Telegram?.WebApp;
+  const FUNCTION_URL =
+    "https://stqhjvahxmxttmpsghhc.supabase.co/functions/v1/student-registration";
+
+  // Supabase → Project Settings → API Keys bo‘limidan
+  // Publishable key qiymatini shu yerga kiriting.
+  const SUPABASE_PUBLISHABLE_KEY = "BU_YERGA_PUBLISHABLE_KEY";
+
+  let selectedLanguage = "";
+
+  if (tg) {
+    tg.ready();
+    tg.expand();
+  }
+
+  document.querySelectorAll(".language").forEach(card => {
+    card.addEventListener("click", () => {
+      document.querySelectorAll(".language").forEach(item => {
+        item.classList.remove("selected");
+      });
+
+      card.classList.add("selected");
+      selectedLanguage = card.dataset.language;
+    });
+  });
+
+  const form = document.getElementById("registrationForm");
+  const button = document.getElementById("submitButton");
+  const message = document.getElementById("message");
+
+  function showMessage(text) {
+    message.style.display = "block";
+    message.textContent = text;
+  }
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    if (!tg || !tg.initData) {
+      showMessage("Iltimos, ro‘yxatdan Telegram Mini App orqali o‘ting.");
+      return;
+    }
+
+    if (!selectedLanguage) {
+      showMessage("Avval o‘rganmoqchi bo‘lgan tilingizni tanlang.");
+      return;
+    }
+
+    if (
+      SUPABASE_PUBLISHABLE_KEY === "https://stqhjvahxmxttmpsghhc.supabase.co/functions/v1/student-registration"
+    ) {
+      showMessage("Supabase Publishable Key hali kiritilmagan.");
+      return;
+    }
+
+    const fullName = document.getElementById("fullName").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+    const ageValue = document.getElementById("age").value;
+    const age = ageValue ? Number(ageValue) : null;
+    const playfulMode =
+      document.getElementById("playfulMode").checked;
+
+    if (fullName.length < 2) {
+      showMessage("Ism va familiyangizni to‘g‘ri kiriting.");
+      return;
+    }
+
+    if (age !== null && (!Number.isInteger(age) || age < 5 || age > 100)) {
+      showMessage("Yoshingizni to‘g‘ri kiriting.");
+      return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Yuborilmoqda...";
+    showMessage("Ma’lumotlaringiz tekshirilmoqda...");
+
+    try {
+      const response = await fetch(FUNCTION_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "apikey": SUPABASE_PUBLISHABLE_KEY
+        },
+        body: JSON.stringify({
+          initData: tg.initData,
+          full_name: fullName,
+          phone: phone || null,
+          age: age,
+          language: selectedLanguage,
+          playful_mode: playfulMode
+        })
+      });
+
+      const result = await response.json();
+
+      if (response.ok) {
+        if (result.status === "approved") {
+          showMessage("Siz allaqachon tasdiqlangan o‘quvchisiz!");
+        } else {
+          showMessage(
+            "✅ " + (result.message || "So‘rovingiz yuborildi.")
+          );
+        }
+      } else {
+        showMessage(
+          "Xatolik: " + (result.error || "So‘rov bajarilmadi.")
+        );
+      }
+
+    } catch (error) {
+      showMessage(
+        "Server bilan aloqa o‘rnatilmadi. Internetni tekshiring."
+      );
+      console.error(error);
+    } finally {
+      button.disabled = false;
+      button.textContent = "Ro‘yxatdan o‘tish";
+    }
+  });
 </script>
+
 </body>
 </html>
-
