@@ -267,7 +267,7 @@
       });
       const result = await response.json();
       if (response.ok && result.status === "approved") {
-        window.location.href = "student.html?v=20261207f";
+        window.location.href = "student.html?v=20261207audit1";
       } else if (result.status === "pending") {
         showMessage("Arizangiz admin tasdig‘ini kutmoqda. Tasdiqlangach, o‘quvchi kabinetingiz ochiladi.");
       } else if (result.status === "blocked") {
