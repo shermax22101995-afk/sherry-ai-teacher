@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SHERRY AI TEACHER — Daraja testi</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:20px 15px;background:radial-gradient(circle at top,#18395f,#081426 65%);font-family:Arial,sans-serif;color:#f5f8ff}
+main{max-width:540px;margin:auto}.logo{text-align:center;font-size:40px;margin:18px 0 6px}h1{text-align:center;font-size:22px;margin:0}.sub{text-align:center;color:#a9bdd5;font-size:13px;margin:8px 0 24px}
+.panel{background:#13243bf2;border:1px solid #29415f;border-radius:18px;padding:20px;box-shadow:0 14px 40px #0003}
+.top{display:flex;justify-content:space-between;color:#a9bdd5;font-size:12px;margin-bottom:12px}.bar{height:7px;background:#263b58;border-radius:9px;overflow:hidden;margin-bottom:20px}.fill{height:100%;width:0;background:linear-gradient(90deg,#329bea,#25c997);transition:width .2s}
+.level{font-size:11px;color:#80c7ff;font-weight:bold;letter-spacing:1px;margin-bottom:10px}.question{font-size:20px;line-height:1.5;margin:0 0 20px}
+.option{width:100%;padding:14px;text-align:left;border-radius:12px;border:1px solid #36516f;background:#0c1b30;color:white;font-size:15px;margin:6px 0;cursor:pointer}.option.selected{border:2px solid #48b8ff;background:#15385b}
+button.primary{width:100%;padding:15px;border:0;border-radius:12px;margin-top:16px;background:linear-gradient(90deg,#168de0,#635ce8);color:white;font-size:15px;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.4;cursor:not-allowed}.muted{color:#a9bdd5;font-size:12px;line-height:1.6;text-align:center;margin-top:18px}.hidden{display:none!important}
+.result{text-align:center}.score{font-size:42px;font-weight:bold;margin:18px 0 5px}.levelResult{font-size:34px;color:#7bd7ff;font-weight:bold;margin:12px}.note{background:#0d1b2e;padding:14px;border-radius:12px;color:#c3d5e9;line-height:1.6;font-size:13px;margin-top:16px}
+</style></head>
+<body><main>
+<div class="logo">✦</div><h1>SHERRY AI TEACHER</h1><p class="sub">Bilim darajasini aniqlash testi</p>
+<section id="loading" class="panel"><p style="text-align:center">Test tayyorlanmoqda…</p></section>
+<section id="quiz" class="panel hidden">
+ <div class="top"><span id="counter">1 / 12</span><span id="language">English Mentor</span></div>
+ <div class="bar"><div id="fill" class="fill"></div></div>
+ <div id="level" class="level">A1 DARAJA</div><h2 id="question" class="question"></h2>
+ <div id="options"></div><button id="next" class="primary" disabled>Keyingi savol</button>
+ <p class="muted">Savolni diqqat bilan o‘qing. Har bir savolda faqat bitta to‘g‘ri javob bor.</p>
+</section>
+<section id="result" class="panel hidden result">
+ <div class="level">TEST NATIJASI</div><div class="score" id="score">0%</div><div class="levelResult" id="resultLevel">A1</div>
+ <div id="resultText">Natija saqlandi.</div>
+ <div class="note">Bu dastlabki yozma diagnostika natijasi. To‘liq CEFR baholash uchun keyinchalik tinglab tushunish, gapirish va yozish topshiriqlari ham qo‘shiladi.</div>
+ <button class="primary" onclick="location.href='student.html'">O‘quvchi kabinetiga qaytish</button>
+</section>
+<section id="error" class="panel hidden"><p id="errorText"></p><button class="primary" onclick="location.reload()">Qayta urinish</button></section>
+<p class="muted">SHERRY AI TEACHER © 2026</p>
+</main>
+<script>
+const tg=window.Telegram?.WebApp;if(tg){tg.ready();tg.expand();}
+const API="https://stqhjvahxmxttmpsghhc.supabase.co/functions/v1/placement-test";
+const KEY="sb_publishable_0j2ivGZqcexklMmRUDrhxg__3bO6KXt";
+const $=id=>document.getElementById(id);
+let questions=[],answers=[],index=0,selected=null,language="";
+const langNames={english:"🇺🇸 English Mentor",turkish:"🇹🇷 Turkish Mentor",russian:"🇷🇺 Russian Mentor"};
+function show(id){["loading","quiz","result","error"].forEach(x=>$(x).classList.toggle("hidden",x!==id));}
+function fail(t){$("errorText").textContent=t;show("error");}
+async function call(data){const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json","apikey":KEY},body:JSON.stringify({...data,initData:tg?.initData||""})});const j=await r.json();if(!r.ok)throw new Error(j.error||"Server xatosi");return j;}
+function render(){
+ const q=questions[index];selected=null;$("next").disabled=true;$("counter").textContent=(index+1)+" / "+questions.length;$("fill").style.width=((index+1)/questions.length*100)+"%";$("level").textContent=q.level+" DARAJA";$("question").textContent=q.question;$("options").innerHTML="";
+ q.options.forEach((option,i)=>{const b=document.createElement("button");b.className="option";b.textContent=String.fromCharCode(65+i)+". "+option;b.onclick=()=>{selected=i;document.querySelectorAll(".option").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");$("next").disabled=false;};$("options").appendChild(b);});
+ $("next").textContent=index===questions.length-1?"Testni yakunlash":"Keyingi savol";
+}
+async function init(){try{if(!tg?.initData){fail("Testni Telegram botining ichidan oching.");return;}const d=await call({action:"start"});questions=d.questions;language=d.language;answers=new Array(questions.length);$("language").textContent=langNames[language]||language;show("quiz");render();}catch(e){fail(e.message);}}
+$("next").onclick=async()=>{if(selected===null)return;answers[index]=selected;if(index<questions.length-1){index++;render();return;}$("next").disabled=true;$("next").textContent="Natija hisoblanmoqda…";try{const r=await call({action:"finish",answers});$("score").textContent=r.score+"%";$("resultLevel").textContent=r.level;$("resultText").textContent="To‘g‘ri javoblar: "+r.correct+" / "+r.total+". Natijangiz profilingizga saqlandi.";show("result");}catch(e){fail(e.message);}};
+init();
+</script></body></html>
