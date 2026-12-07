@@ -86,14 +86,14 @@ async function load(){
    $("studentLevel").textContent=s.current_level&&s.current_level!=="unknown"?s.current_level:"Test kutilmoqda";
    $("studentMode").textContent=s.playful_mode?"Yoqilgan":"O‘chiq";
    $("loading").classList.add("hidden");$("dashboard").classList.remove("hidden");
-   loadTeacherMemory();return;
+   loadTeacherMemory(activeLanguage);return;
   }
   if(data.status==="pending")showMessage("Arizangiz admin tasdig‘ini kutmoqda. Tasdiqlangach, o‘quvchi kabinetingiz ochiladi.");
   else if(data.status==="rejected")showMessage("Arizangiz rad etilgan. Batafsil ma’lumot uchun administrator bilan bog‘laning.","error");
   else showMessage("Siz hali ro‘yxatdan o‘tmagansiz. Avval bosh sahifadan ariza yuboring.","error");
  }catch(e){showMessage("Server bilan aloqa o‘rnatilmadi. Internetni tekshirib qayta urinib ko‘ring.","error");}
 }
-async function loadTeacherMemory(){try{const r=await fetch(TEACHER_API,{method:"POST",headers:{"Content-Type":"application/json","apikey":KEY},body:JSON.stringify({action:"dashboard",initData:tg.initData})});const d=await r.json();if(!r.ok)throw new Error();const n=d.weaknesses?.length||0;const done=d.lessons_completed||0;$("memorySummary").textContent=n?`🧠 AI Ustoz ${n} ta takrorlash kerak bo‘lgan xatoni eslab qoldi. Darslar: ${done}. Keyingi mashqda shu mavzular qaytariladi.`:`🧠 AI Ustoz xotirasi faol. Hozircha takrorlanadigan xatolar aniqlanmadi. Darslar: ${done}.`;}catch(e){$("memorySummary").textContent="🧠 AI Ustoz xotirasi tayyor.";}}
+async function loadTeacherMemory(language){try{const r=await fetch(TEACHER_API,{method:"POST",headers:{"Content-Type":"application/json","apikey":KEY},body:JSON.stringify({action:"dashboard",initData:tg.initData,language})});const d=await r.json();if(!r.ok)throw new Error();$("studentLevel").textContent=d.level||"A1";const n=d.weaknesses?.length||0;const done=d.lessons_completed||0;$("memorySummary").textContent=n?`🧠 AI Ustoz ${n} ta takrorlash kerak bo‘lgan xatoni eslab qoldi. Darslar: ${done}. Keyingi mashqda shu mavzular qaytariladi.`:`🧠 AI Ustoz xotirasi faol. Hozircha takrorlanadigan xatolar aniqlanmadi. Darslar: ${done}.`; }catch(e){$("memorySummary").textContent="🧠 AI Ustoz xotirasi tayyor.";}}
 load();
 </script>
 </body>
