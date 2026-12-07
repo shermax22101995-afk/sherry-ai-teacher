@@ -35,6 +35,8 @@ button.secondary{background:#263b58;color:#e1ebfa}.small{text-align:center;color
   </div>
   <div class="status" style="margin-top:15px">🎓 Ro‘yxatdan o‘tishingiz tasdiqlangan. Keyingi qadam — bilim darajangizni aniqlash va sizga mos individual darslarni boshlash.</div>
   <button id="testButton" type="button">Darajani aniqlash testiga o‘tish</button>
+  <button id="lessonButton" class="secondary" type="button">📚 Bugungi individual darsni boshlash</button>
+  <div class="status wait" id="memorySummary" style="margin-top:14px">AI Ustoz xotirasi yuklanmoqda…</div>
   <p class="small">12 ta savol orqali dastlabki til darajangiz aniqlanadi. Natija profilingizga saqlanadi.</p>
  </section>
  <section id="messagePanel" class="panel hidden"><div id="message" class="status"></div><button class="secondary" onclick="location.href='index.html'">Bosh sahifaga qaytish</button></section>
@@ -43,6 +45,7 @@ button.secondary{background:#263b58;color:#e1ebfa}.small{text-align:center;color
 <script>
 const tg=window.Telegram?.WebApp;
 const API="https://stqhjvahxmxttmpsghhc.supabase.co/functions/v1/student-portal";
+const TEACHER_API="https://stqhjvahxmxttmpsghhc.supabase.co/functions/v1/ai-teacher";
 const KEY="sb_publishable_0j2ivGZqcexklMmRUDrhxg__3bO6KXt";
 if(tg){tg.ready();tg.expand();}
 const $=id=>document.getElementById(id);
@@ -63,7 +66,8 @@ async function load(){
    $("studentLanguage").textContent=langs[s.language]||"Til belgilanmagan";
    $("studentLevel").textContent=s.current_level&&s.current_level!=="unknown"?s.current_level:"Test kutilmoqda";
    $("studentMode").textContent=s.playful_mode?"Yoqilgan":"O‘chiq";
-   $("loading").classList.add("hidden");$("dashboard").classList.remove("hidden");return;
+   $("loading").classList.add("hidden");$("dashboard").classList.remove("hidden");
+   loadTeacherMemory();return;
   }
   if(data.status==="pending")showMessage("Arizangiz admin tasdig‘ini kutmoqda. Tasdiqlangach, o‘quvchi kabinetingiz ochiladi.");
   else if(data.status==="rejected")showMessage("Arizangiz rad etilgan. Batafsil ma’lumot uchun administrator bilan bog‘laning.","error");
@@ -71,6 +75,8 @@ async function load(){
  }catch(e){showMessage("Server bilan aloqa o‘rnatilmadi. Internetni tekshirib qayta urinib ko‘ring.","error");}
 }
 $("testButton").addEventListener("click",()=>{location.href="placement.html";});
+$("lessonButton").addEventListener("click",()=>{location.href="lesson.html";});
+async function loadTeacherMemory(){try{const r=await fetch(TEACHER_API,{method:"POST",headers:{"Content-Type":"application/json","apikey":KEY},body:JSON.stringify({action:"dashboard",initData:tg.initData})});const d=await r.json();if(!r.ok)throw new Error();const n=d.weaknesses?.length||0;const done=d.lessons_completed||0;$("memorySummary").textContent=n?`🧠 AI Ustoz ${n} ta takrorlash kerak bo‘lgan xatoni eslab qoldi. Darslar: ${done}. Keyingi mashqda shu mavzular qaytariladi.`:`🧠 AI Ustoz xotirasi faol. Hozircha takrorlanadigan xatolar aniqlanmadi. Darslar: ${done}.`;}catch(e){$("memorySummary").textContent="🧠 AI Ustoz xotirasi tayyor.";}}
 load();
 </script>
 </body>
