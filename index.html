@@ -106,6 +106,13 @@
 
     button:disabled { opacity: .5; cursor: not-allowed; }
 
+    #adminButton {
+      display: none;
+      margin-bottom: 22px;
+      background: linear-gradient(90deg, #b7791f, #e0a526);
+      color: #101827;
+    }
+
     #message {
       display: none;
       margin-top: 18px;
@@ -131,6 +138,10 @@
   <div class="logo">✦</div>
   <h1>SHERRY AI TEACHER</h1>
   <p class="subtitle">Your personal AI language mentor</p>
+
+  <button id="adminButton" type="button">
+    ⚙️ ADMIN PANEL
+  </button>
 
   <h3>O‘rganmoqchi bo‘lgan tilingizni tanlang</h3>
 
@@ -197,6 +208,8 @@
   const SUPABASE_PUBLISHABLE_KEY =
     "sb_publishable_0j2ivGZqcexklMmRUDrhxg__3bO6KXt";
 
+  const ADMIN_TELEGRAM_ID = "8154927970";
+
   let selectedLanguage = "";
 
   if (tg) {
@@ -204,6 +217,25 @@
     tg.expand();
   }
 
+  // ADMIN TUGMASI FAQAT ADMIN UCHUN
+  const adminButton = document.getElementById("adminButton");
+
+  const telegramUserId = tg?.initDataUnsafe?.user?.id;
+
+  if (telegramUserId && String(telegramUserId) === ADMIN_TELEGRAM_ID) {
+    adminButton.style.display = "block";
+  }
+
+  adminButton.addEventListener("click", () => {
+    if (!tg || !tg.initData) {
+      alert("Admin panelni Telegram orqali oching.");
+      return;
+    }
+
+    window.location.href = "admin.html";
+  });
+
+  // TIL TANLASH
   document.querySelectorAll(".language").forEach(card => {
     card.addEventListener("click", () => {
       document.querySelectorAll(".language").forEach(item => {
@@ -224,6 +256,7 @@
     message.textContent = text;
   }
 
+  // RO‘YXATDAN O‘TISH
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
 
