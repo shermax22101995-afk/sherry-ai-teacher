@@ -220,9 +220,21 @@
   // ADMIN TUGMASI FAQAT ADMIN UCHUN
   const adminButton = document.getElementById("adminButton");
 
-  const telegramUserId = tg?.initDataUnsafe?.user?.id;
+  // Telegram ayrim holatlarda initDataUnsafe.user ni kechroq beradi.
+  // Shu sababli imzolangan initData ichidagi user maydonini ham tekshiramiz.
+  let telegramUserId = tg?.initDataUnsafe?.user?.id ?? null;
 
-  if (telegramUserId && String(telegramUserId) === ADMIN_TELEGRAM_ID) {
+  if (!telegramUserId && tg?.initData) {
+    try {
+      const params = new URLSearchParams(tg.initData);
+      const userData = params.get("user");
+      if (userData) telegramUserId = JSON.parse(userData).id;
+    } catch (error) {
+      console.warn("Telegram user ma’lumotini o‘qib bo‘lmadi.");
+    }
+  }
+
+  if (telegramUserId != null && String(telegramUserId) === ADMIN_TELEGRAM_ID) {
     adminButton.style.display = "block";
   }
 
