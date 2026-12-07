@@ -208,6 +208,9 @@
   const SUPABASE_PUBLISHABLE_KEY =
     "sb_publishable_0j2ivGZqcexklMmRUDrhxg__3bO6KXt";
 
+  const STUDENT_PORTAL_URL =
+    "https://stqhjvahxmxttmpsghhc.supabase.co/functions/v1/student-portal";
+
   const ADMIN_TELEGRAM_ID = "8154927970";
 
   let selectedLanguage = "";
@@ -249,6 +252,32 @@
     message.style.display = "block";
     message.textContent = text;
   }
+
+  // Tasdiqlangan o‘quvchi keyingi safar to‘g‘ridan-to‘g‘ri kabinetiga o‘tadi.
+  async function checkStudentStatus() {
+    if (!tg || !tg.initData) return;
+    try {
+      const response = await fetch(STUDENT_PORTAL_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "apikey": SUPABASE_PUBLISHABLE_KEY
+        },
+        body: JSON.stringify({ initData: tg.initData })
+      });
+      const result = await response.json();
+      if (response.ok && result.status === "approved") {
+        window.location.href = "student.html";
+      } else if (result.status === "pending") {
+        showMessage("Arizangiz admin tasdig‘ini kutmoqda. Tasdiqlangach, o‘quvchi kabinetingiz ochiladi.");
+      } else if (result.status === "blocked") {
+        showMessage("Hisobingiz bloklangan. Administrator bilan bog‘laning.");
+      }
+    } catch (error) {
+      console.error("Student status check failed:", error);
+    }
+  }
+  checkStudentStatus();
 
   // RO‘YXATDAN O‘TISH
   form.addEventListener("submit", async (event) => {
