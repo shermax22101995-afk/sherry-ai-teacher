@@ -17,8 +17,26 @@ const activeLanguage=setupLanguageSwitch("english");
 const API="https://stqhjvahxmxttmpsghhc.supabase.co/functions/v1/ai-chat",KEY="sb_publishable_0j2ivGZqcexklMmRUDrhxg__3bO6KXt";
 const $=id=>document.getElementById(id);const history=[];let busy=false;
 function bubble(text,role){const d=document.createElement("div");d.className="bubble "+(role==="user"?"user":"model");d.textContent=text;$("chat").append(d);$("chat").scrollTop=$("chat").scrollHeight;}
-async function send(text){text=(text||"").trim();if(!text||busy)return;if(!tg?.initData){$("status").textContent="Telegram bot ichidan oching.";return;}busy=true;$("send").disabled=true;$("status").textContent="Mentor javob tayyorlamoqda…";bubble(text,"user");$("message").value="";
-try{const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json","apikey":KEY},body:JSON.stringify({initData:tg.initData,message:text,history:history.slice(-8),language:activeLanguage})});const d=await r.json();if(!r.ok)throw new Error(d.error||"Javob olishda xatolik");bubble(d.answer,"model");history.push({role:"user",text},{role:"model",text:d.answer});if(history.length>12)history.splice(0,history.length-12);$("status").textContent="";}catch(e){$("status").textContent=e.message;}finally{busy=false;$("send").disabled=false;$("message").focus();}}
+async function send(text){
+ text=(text||"").trim();if(!text||busy)return;
+ if(!tg?.initData){$("status").textContent="Telegram bot ichidan oching.";return;}
+ busy=true;$("send").disabled=true;$("status").textContent="Mentor javob tayyorlamoqda…";bubble(text,"user");$("message").value="";
+ const controller=new AbortController();
+ const timeout=setTimeout(()=>controller.abort(),65000);
+ const waitHint=setTimeout(()=>{$("status").textContent="Gemini hozir band bo‘lishi mumkin. Mentor qayta urinmoqda, iltimos kuting…";},18000);
+ try{
+  const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json","apikey":KEY},body:JSON.stringify({initData:tg.initData,message:text,history:history.slice(-8),language:activeLanguage}),signal:controller.signal});
+  let d={};try{d=await r.json();}catch{}
+  if(!r.ok)throw new Error(d.error||"Mentor javob bera olmadi. Qayta urinib ko‘ring.");
+  if(typeof d.answer!=="string"||!d.answer.trim())throw new Error("Mentor bo‘sh javob qaytardi. Xabarni qayta yuboring.");
+  bubble(d.answer,"model");history.push({role:"user",text},{role:"model",text:d.answer});if(history.length>12)history.splice(0,history.length-12);$("status").textContent="";
+ }catch(e){
+  const message=e.name==="AbortError"?"Javob uzoq kutilgani uchun so‘rov to‘xtatildi. Xabaringizni qayta yuboring.":(e.message||"Aloqa xatosi. Qayta urinib ko‘ring.");
+  $("status").textContent=message;if(!$("message").value)$("message").value=text;
+ }finally{
+  clearTimeout(timeout);clearTimeout(waitHint);busy=false;$("send").disabled=false;$("message").focus();
+ }
+}
 $("send").onclick=()=>send($("message").value);$("message").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send($("message").value);}});
 document.querySelectorAll("[data-prompt]").forEach(b=>b.onclick=()=>send(b.dataset.prompt));
 </script></body></html>
