@@ -1,1 +1,103 @@
 
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071426">
+<title>SHERRY AI TEACHER</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#071426;color:white;
+ font-family:Arial,sans-serif;padding:22px;
+}
+.app{max-width:480px;margin:auto}
+.logo{
+ width:58px;height:58px;border-radius:18px;
+ background:linear-gradient(135deg,#168cff,#7548ff);
+ display:grid;place-items:center;font-size:28px;
+ box-shadow:0 0 30px #168cff55;
+}
+h1{font-size:25px;margin:18px 0 5px}
+.sub{color:#91a6c3;font-size:14px}
+.welcome{
+ margin-top:30px;padding:22px;border-radius:22px;
+ background:linear-gradient(135deg,#122d50,#10213d);
+ border:1px solid #24466d;
+}
+.welcome h2{margin:0 0 10px;font-size:21px}
+.welcome p{color:#b5c7df;line-height:1.6}
+.section{margin-top:30px;font-weight:bold;font-size:18px}
+.language{
+ margin-top:14px;padding:18px;border-radius:18px;
+ background:#10223b;border:1px solid #203d60;
+ display:flex;align-items:center;gap:15px;
+ cursor:pointer;transition:.2s;
+}
+.language:active{transform:scale(.98)}
+.flag{font-size:35px}
+.langname{font-size:17px;font-weight:bold}
+.detail{font-size:12px;color:#9bb0ca;margin-top:5px}
+.arrow{margin-left:auto;color:#5eb4ff;font-size:23px}
+.note{
+ margin-top:28px;text-align:center;
+ color:#7e94b1;font-size:12px;line-height:1.6
+}
+</style>
+</head>
+<body>
+<div class="app">
+ <div class="logo">✦</div>
+ <h1>SHERRY AI TEACHER</h1>
+ <div class="sub">Your Personal AI Language Teacher</div>
+
+ <div class="welcome">
+  <h2>Kelajagingizni bugun boshlang! 🚀</h2>
+  <p>Uchta til. Shaxsiy AI ustoz. Noldan yuqori darajagacha.</p>
+  <p>O‘zingiz o‘rganmoqchi bo‘lgan tilni tanlang.</p>
+ </div>
+
+ <div class="section">🌍 Tilni tanlang</div>
+
+ <div class="language" onclick="choose('English')">
+  <div class="flag">🇺🇸</div>
+  <div>
+   <div class="langname">English Mentor</div>
+   <div class="detail">American English · A1–C2</div>
+  </div>
+  <div class="arrow">›</div>
+ </div>
+
+ <div class="language" onclick="choose('Turkish')">
+  <div class="flag">🇹🇷</div>
+  <div>
+   <div class="langname">Turkish Mentor</div>
+   <div class="detail">Istanbul Turkish · A1–C2</div>
+  </div>
+  <div class="arrow">›</div>
+ </div>
+
+ <div class="language" onclick="choose('Russian')">
+  <div class="flag">🇷🇺</div>
+  <div>
+   <div class="langname">Russian Mentor</div>
+   <div class="detail">Standard Russian · A1–C2</div>
+  </div>
+  <div class="arrow">›</div>
+ </div>
+
+ <div class="note">
+  SHERRY AI TEACHER<br>
+  Learn smarter. Speak confidently.
+ </div>
+</div>
+
+<script>
+function choose(language){
+ alert(language+" Mentor tanlandi!");
+}
+</script>
+</body>
+</html>
+
