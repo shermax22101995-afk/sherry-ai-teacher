@@ -156,6 +156,18 @@ a{color:#72f5d0}
    <div style="margin-top:17px;font-size:13px;color:#d9eaff">Sizning yutuqlaringiz</div>
    <div class="achievement-list" id="achievementList"></div>
   </section>
+  <section class="panel" id="rewardsPanel" style="margin:14px 0">
+   <div class="eyebrow">🏆 Natijalar va sertifikatlar</div>
+   <div class="insight-grid">
+    <div class="insight-card"><span>Jami ball</span><b id="rewardPoints">0</b></div>
+    <div class="insight-card"><span>Reytingdagi o‘rin</span><b id="rewardRank">—</b></div>
+    <div class="insight-card"><span>Faol kunlar ketma-ketligi</span><b id="rewardStreak">0 🔥</b></div>
+    <div class="insight-card"><span>Sertifikatlar</span><b id="rewardCertificates">0</b></div>
+   </div>
+   <div class="menu-caption" id="rewardStatus">Natijalar yuklanmoqda…</div>
+   <div id="leaderboardList" class="achievement-list" style="display:grid;gap:7px;margin-top:10px"></div>
+   <div id="certificateList" style="display:grid;gap:8px;margin-top:12px"></div>
+  </section>
   <p class="small">12 ta savol orqali dastlabki til darajangiz aniqlanadi. Natija profilingizga saqlanadi.</p>
  </section>
  <section id="messagePanel" class="panel hidden"><div id="message" class="status"></div><button class="secondary" onclick="location.href='index.html'">Bosh sahifaga qaytish</button></section>
@@ -165,6 +177,7 @@ a{color:#72f5d0}
 const tg=window.Telegram?.WebApp;
 const API="https://stqhjvahxmxttmpsghhc.supabase.co/functions/v1/student-portal";
 const TEACHER_API="https://stqhjvahxmxttmpsghhc.supabase.co/functions/v1/ai-teacher";
+const HUB_API="https://stqhjvahxmxttmpsghhc.supabase.co/functions/v1/learning-hub";
 const KEY="sb_publishable_0j2ivGZqcexklMmRUDrhxg__3bO6KXt";
 if(tg){tg.ready();tg.expand();}
 const $=id=>document.getElementById(id);
@@ -264,7 +277,18 @@ function renderInsights(d){
  const badges=[["🌱 Birinchi qadam",lessons>=1],["📚 7 ta dars",lessons>=7],["🔥 3 kunlik faollik",streak>=3],["🎯 80% natija",avg!==null&&avg>=80],["🧠 Xatolar ustida ishlash",mistakes===0&&rows.length>0]];
  $("achievementList").innerHTML=badges.map(x=>'<span class="achievement '+(x[1]?"":"locked")+'">'+x[0]+'</span>').join("");
 }
-async function loadTeacherMemory(language){try{const r=await fetch(TEACHER_API,{method:"POST",cache:"no-store",headers:{"Content-Type":"application/json","apikey":KEY},body:JSON.stringify({action:"dashboard",initData:tg.initData,language})});const d=await r.json();if(!r.ok)throw new Error();$("studentLevel").textContent=d.level||"A1";const n=d.weaknesses?.length||0;const done=d.lessons_completed||0;const day=d.day_number||1;const topic=d.day_topic||"Kundalik mavzu";$("memorySummary").textContent=`📅 O‘quv reja: ${day}/300-kun — ${topic}. O‘zlashtirilgan kunlar: ${d.completed_days||0}. Oxirgi natijalardagi darslar: ${done}. `+(n?`🧠 Takrorlash kerak bo‘lgan xatolar: ${n}.`:"🧠 Hozircha takrorlanadigan xatolar aniqlanmadi.");renderInsights(d);}catch(e){$("memorySummary").textContent="🧠 AI Ustoz xotirasi hozircha yuklanmadi. Sahifani yangilab ko‘ring.";}}
+async function loadTeacherMemory(language){try{const r=await fetch(TEACHER_API,{method:"POST",cache:"no-store",headers:{"Content-Type":"application/json","apikey":KEY},body:JSON.stringify({action:"dashboard",initData:tg.initData,language})});const d=await r.json();if(!r.ok)throw new Error();$("studentLevel").textContent=d.level||"A1";const n=d.weaknesses?.length||0;const done=d.lessons_completed||0;const day=d.day_number||1;const topic=d.day_topic||"Kundalik mavzu";$("memorySummary").textContent=`📅 O‘quv reja: ${day}/300-kun — ${topic}. O‘zlashtirilgan kunlar: ${d.completed_days||0}. Oxirgi natijalardagi darslar: ${done}. `+(n?`🧠 Takrorlash kerak bo‘lgan xatolar: ${n}.`:"🧠 Hozircha takrorlanadigan xatolar aniqlanmadi.");renderInsights(d);loadLearningHub(language);}catch(e){$("memorySummary").textContent="🧠 AI Ustoz xotirasi hozircha yuklanmadi. Sahifani yangilab ko‘ring.";}}
+function escapeHtml(v){return String(v??"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;");}
+async function loadLearningHub(language){
+ try{
+  const r=await fetch(HUB_API,{method:"POST",cache:"no-store",headers:{"Content-Type":"application/json","apikey":KEY},body:JSON.stringify({action:"summary",initData:tg.initData,language})});
+  const d=await r.json();if(!r.ok)throw new Error(d.error||"Natijalar olinmadi");
+  $("rewardPoints").textContent=String(d.points||0);$("rewardRank").textContent=d.rank?d.rank+" / "+(d.rank_total||0):"—";$("rewardStreak").textContent=(d.streak||0)+" 🔥";$("rewardCertificates").textContent=String((d.certificates||[]).length);
+  $("rewardStatus").textContent=d.rank?"Reyting saqlangan dars faolligi asosida hisoblanadi.":"Reytingda hozircha natija yo‘q.";
+  const top=d.leaderboard||[];$("leaderboardList").innerHTML=top.length?top.map((x,i)=>'<div class="achievement">'+(i+1)+'. '+escapeHtml(x.name)+' — '+Number(x.points||0)+' ball</div>').join(""):"<span class=small>Hozircha reyting bo‘sh.</span>";
+  const certs=d.certificates||[];$("certificateList").innerHTML=certs.length?certs.map(x=>'<div class="achievement">🏅 '+escapeHtml(x.certificate_number)+' · '+escapeHtml(x.cefr_level)+' · '+Number(x.score)+'%</div>').join(""):"<span class=small>Hozircha sertifikat berilmagan. Yakuniy imtihon funksiyasi hali ulanmoqda.</span>";
+ }catch(e){$("rewardStatus").textContent="Natijalarni yuklab bo‘lmadi. Keyinroq yangilang.";}
+}
 load();
 </script>
 </body>
