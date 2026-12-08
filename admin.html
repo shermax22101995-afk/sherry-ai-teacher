@@ -36,6 +36,11 @@ button:disabled{opacity:.5;cursor:wait}.empty,.notice{background:var(--panel);bo
     <div class="stat"><b id="approvedCount">—</b><span>Tasdiqlangan</span></div>
     <div class="stat"><b id="studentsCount">—</b><span>Jami o‘quvchilar</span></div>
   </div>
+  <div class="stats" style="margin-top:-12px">
+    <div class="stat"><b id="activeCount">—</b><span>7 kunda faol</span></div>
+    <div class="stat"><b id="progressCount">—</b><span>Natija yozuvlari</span></div>
+    <div class="stat"><b id="averageScore">—</b><span>O‘rtacha natija</span></div>
+  </div>
   <div id="notice" class="notice">Panel yuklanmoqda…</div>
   <div class="tabs">
     <button class="tab active" data-tab="requests">So‘rovlar</button>
@@ -71,6 +76,13 @@ async function load(){
     $("pendingCount").textContent=data.requests.filter(x=>x.status==="pending").length;
     $("approvedCount").textContent=data.requests.filter(x=>x.status==="approved").length;
     $("studentsCount").textContent=data.students.length;
+    const progressRows=Array.isArray(data.progress)?data.progress:[];
+    const cutoff=Date.now()-7*86400000;
+    const activeIds=new Set(progressRows.filter(x=>x.created_at&&new Date(x.created_at).getTime()>=cutoff).map(x=>x.student_id));
+    const scores=progressRows.map(x=>Number(x.score)).filter(x=>Number.isFinite(x)&&x>=0&&x<=100);
+    $("activeCount").textContent=activeIds.size;
+    $("progressCount").textContent=progressRows.length;
+    $("averageScore").textContent=scores.length?Math.round(scores.reduce((a,b)=>a+b,0)/scores.length)+"%":"—";
     renderRequests();renderStudents();
     notice("Ma’lumotlar muvaffaqiyatli yuklandi. Admin kirishi tasdiqlandi.");
   }catch(e){$("adminState").textContent="Kirish cheklangan";notice(e.message,true);}
@@ -94,7 +106,7 @@ function renderStudents(){
   const latest=p[0];
   const req=data.requests.find(x=>x.telegram_user_id===s.telegram_user_id);
   return `<article class="card"><div class="row"><div class="name">${esc(s.full_name)}</div><span class="status ${esc(s.status)}">${esc(status(s.status))}</span></div>
-  <div class="meta">Telefon: ${esc(s.phone||"—")}<br>Yosh: ${esc(s.age||"—")}<br>Telegram ID: ${esc(s.telegram_user_id)}<br>Progress yozuvlari: ${p.length}${latest?`<br>Oxirgi daraja: ${esc(latest.cefr_level||"—")} · ${esc(latest.skill||"")}`:""}</div>
+  <div class="meta">Telefon: ${esc(s.phone||"—")}<br>Yosh: ${esc(s.age||"—")}<br>Telegram ID: ${esc(s.telegram_user_id)}<br>Progress yozuvlari: ${p.length}${latest?`<br>Oxirgi daraja: ${esc(latest.cefr_level||"—")} · ${esc(latest.skill||"")} · ${esc(latest.score??"—")}%<br>Oxirgi faollik: ${esc(date(latest.created_at))}`:""}</div>
   ${s.status!=="blocked"&&req?`<div class="actions"><button class="block" data-action="block" data-id="${esc(req.id)}">Bloklash</button></div>`:""}
   </article>`;
  }).join("");
