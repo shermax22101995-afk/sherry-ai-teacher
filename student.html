@@ -143,21 +143,37 @@ const languageNames={english:"🇺🇸 English Mentor",turkish:"🇹🇷 Turkish
 function languageStorageKey(){return "sherry_language_"+String(tg?.initDataUnsafe?.user?.id||"student");}
 function getChosenLanguage(fallback="english"){try{return localStorage.getItem(languageStorageKey())||fallback;}catch{return fallback;}}
 function setChosenLanguage(lang){if(!["english","turkish","russian"].includes(lang))return;try{localStorage.setItem(languageStorageKey(),lang);}catch{}document.querySelectorAll("[data-language]").forEach(b=>b.classList.toggle("active",b.dataset.language===lang));}
-function setupLanguageSwitch(fallback="english"){const current=getChosenLanguage(fallback);setChosenLanguage(current);document.querySelectorAll("[data-language]").forEach(b=>b.addEventListener("click",()=>{const next=b.dataset.language;if(next===getChosenLanguage(fallback))return;setChosenLanguage(next);location.re
+function setupLanguageSwitch(fallback="english"){
+ const current=getChosenLanguage(fallback);
+ setChosenLanguage(current);
+ document.querySelectorAll("[data-language]").forEach(button=>{
+  button.addEventListener("click",()=>{
+   const next=button.dataset.language;
+   if(next===getChosenLanguage(fallback))return;
+   setChosenLanguage(next);
+   location.reload();
+  });
+ });
+ return current;
+}
 function setupFeaturePanels(){
  const cards=[...document.querySelectorAll(".feature-card")];
  cards.forEach(card=>{
   const trigger=card.querySelector(".feature-trigger");
   const actions=card.querySelector(".feature-actions");
+  if(!trigger||!actions)return;
   trigger.addEventListener("click",()=>{
    const willOpen=actions.classList.contains("hidden");
-   cards.forEach(other=>{other.querySelector(".feature-actions").classList.add("hidden");other.querySelector(".feature-trigger").setAttribute("aria-expanded","false");});
+   cards.forEach(other=>{
+    other.querySelector(".feature-actions")?.classList.add("hidden");
+    other.querySelector(".feature-trigger")?.setAttribute("aria-expanded","false");
+   });
    if(willOpen){actions.classList.remove("hidden");trigger.setAttribute("aria-expanded","true");}
   });
-  card.querySelector(".feature-later").addEventListener("click",()=>{
+  card.querySelector(".feature-later")?.addEventListener("click",()=>{
    actions.classList.add("hidden");trigger.setAttribute("aria-expanded","false");
   });
-  card.querySelector(".feature-start").addEventListener("click",()=>{
+  card.querySelector(".feature-start")?.addEventListener("click",()=>{
    actions.classList.add("hidden");trigger.setAttribute("aria-expanded","false");
   });
  });
@@ -168,11 +184,12 @@ function closeAllFeaturePanels(){
   card.querySelector(".feature-trigger")?.setAttribute("aria-expanded","false");
  });
 }
-window.addEventListener("pageshow",(event)=>{closeAllFeaturePanels();if(event.persisted){location.reload();}});
-window.addEventListener("pagehide",()=>closeAllFeaturePanels());
-
+window.addEventListener("pageshow",(event)=>{
+ closeAllFeaturePanels();
+ if(event.persisted)location.reload();
+});
+window.addEventListener("pagehide",closeAllFeaturePanels);
 setupFeaturePanels();
-load();}));return current;}
 function showMessage(text,type="wait"){$("loading").classList.add("hidden");$("dashboard").classList.add("hidden");$("messagePanel").classList.remove("hidden");$("message").className="status "+type;$("message").textContent=text;}
 async function load(){
  if(!tg?.initData){showMessage("Kabinetga kirish uchun SHERRY AI TEACHER botini Telegram ichida oching.","error");return;}
