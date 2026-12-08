@@ -38,7 +38,18 @@ button.secondary{background:#263b58;color:#e1ebfa}a.action{display:block;width:1
 .achievement{font-size:11px;padding:7px 9px;border-radius:20px;background:#183653;border:1px solid #36516f;color:#d8ebff}
 .achievement.locked{opacity:.42;filter:grayscale(1)}
 .language-switch{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin:14px auto 18px}.language-switch button{width:auto;flex:1;min-width:92px;margin:0;padding:10px 8px;border:1px solid #36516f;border-radius:11px;background:#0d1b2e;color:#d9eaff;font-size:13px;font-weight:bold;cursor:pointer}.language-switch button.active{background:linear-gradient(90deg,#168de0,#635ce8);border-color:#70c6ff;color:#fff}
- .nav-back{display:inline-flex;align-items:center;justify-content:center;min-width:104px;padding:10px 15px;margin:0 0 12px;border:1px solid #36516f;border-radius:11px;background:#193653;color:#eaf5ff;text-decoration:none;font-size:14px;font-weight:bold;cursor:pointer}.nav-back:active{opacity:.75}</style>
+ .nav-back{display:inline-flex;align-items:center;justify-content:center;min-width:104px;padding:10px 15px;margin:0 0 12px;border:1px solid #36516f;border-radius:11px;background:#193653;color:#eaf5ff;text-decoration:none;font-size:14px;font-weight:bold;cursor:pointer}.nav-back:active{opacity:.75}
+.learning-menu{margin:18px 0 20px;padding:15px;border:1px solid #36516f;border-radius:18px;background:linear-gradient(160deg,#132b46,#0b1a2d);box-shadow:0 16px 38px #0003}
+.menu-heading{padding:2px 2px 12px}.menu-caption{font-size:12px;color:#9fb5cf;line-height:1.5;margin-top:6px}
+.feature-card{border:1px solid #2c4665;border-radius:14px;background:linear-gradient(110deg,#122640,#0c1b2e);margin-top:9px;overflow:hidden;transition:border-color .2s,transform .2s}
+.feature-card:has(.feature-actions:not(.hidden)){border-color:#4b9bd6;box-shadow:0 0 0 1px #329bea22}
+.feature-trigger{display:flex;align-items:center;gap:12px;width:100%;margin:0;padding:14px 13px;background:transparent;color:#f5f8ff;text-align:left;border-radius:0}
+.feature-icon{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:12px;background:#1b3a5a;font-size:21px}
+.feature-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:5px}.feature-copy b{font-size:14px}.feature-copy small{font-size:11px;font-weight:normal;color:#9fb5cf;line-height:1.4}
+.feature-chevron{font-size:21px;color:#83caff;transition:transform .2s}.feature-trigger[aria-expanded="true"] .feature-chevron{transform:rotate(180deg)}
+.feature-actions{display:flex;gap:9px;padding:0 12px 12px 67px}.feature-start{display:flex;align-items:center;justify-content:center;gap:10px;flex:1;padding:12px;border-radius:10px;background:linear-gradient(90deg,#168de0,#635ce8);color:#fff;text-decoration:none;font-size:13px;font-weight:bold}.feature-start span{font-size:17px}.feature-later{width:auto;min-width:104px;margin:0;padding:12px 14px;border:1px solid #3b5675;border-radius:10px;background:#1b304a;color:#d6e5f7;font-size:13px}
+@media(max-width:380px){.feature-actions{padding-left:12px}.feature-later{min-width:90px}}
+</style>
 </head>
 <body>
 <main>
@@ -74,11 +85,29 @@ button.secondary{background:#263b58;color:#e1ebfa}a.action{display:block;width:1
    </div>
   </details>
   <div class="status" style="margin-top:15px">🎓 Ro‘yxatdan o‘tishingiz tasdiqlangan. Keyingi qadam — bilim darajangizni aniqlash va sizga mos individual darslarni boshlash.</div>
-  <a class="action" href="placement.html?v=20261207e">Darajani aniqlash testiga o‘tish</a>
-  <a class="action" href="lesson.html?v=20261208vocab1">📚 Bugungi individual darsni boshlash</a>
-  <a class="action" href="vocabulary.html?v=20261208vocab1">📖 Shaxsiy aqlli lug‘atim</a>
-  <a class="action" href="lesson.html?mode=review&v=20261208vocab1">🧠 Xatolarimni takrorlash</a>
-  <a class="action" href="chat.html?v=20261208scenarios1">🤖 AI Mentor bilan suhbat</a>
+  <section class="learning-menu">
+   <div class="menu-heading"><div class="eyebrow">O‘quv vositalari</div><div class="menu-caption">Kerakli bo‘limni tanlang. Boshlash yoki keyinroq davom etishni belgilang.</div></div>
+   <article class="feature-card">
+    <button type="button" class="feature-trigger" aria-expanded="false"><span class="feature-icon">🎯</span><span class="feature-copy"><b>Darajani aniqlash</b><small>Bilim darajangizni test orqali aniqlang</small></span><span class="feature-chevron">⌄</span></button>
+    <div class="feature-actions hidden"><a class="feature-start" href="placement.html?v=20261207e">Boshlash <span>→</span></a><button type="button" class="feature-later">Keyinroq</button></div>
+   </article>
+   <article class="feature-card">
+    <button type="button" class="feature-trigger" aria-expanded="false"><span class="feature-icon">📚</span><span class="feature-copy"><b>Bugungi individual dars</b><small>Sizning darajangiz va rivojlanishingizga mos dars</small></span><span class="feature-chevron">⌄</span></button>
+    <div class="feature-actions hidden"><a class="feature-start" href="lesson.html?v=20261208vocab1">Boshlash <span>→</span></a><button type="button" class="feature-later">Keyinroq</button></div>
+   </article>
+   <article class="feature-card">
+    <button type="button" class="feature-trigger" aria-expanded="false"><span class="feature-icon">📖</span><span class="feature-copy"><b>Shaxsiy aqlli lug‘atim</b><small>Saqlangan so‘zlar va takrorlash mashqlari</small></span><span class="feature-chevron">⌄</span></button>
+    <div class="feature-actions hidden"><a class="feature-start" href="vocabulary.html?v=20261208vocab1">Boshlash <span>→</span></a><button type="button" class="feature-later">Keyinroq</button></div>
+   </article>
+   <article class="feature-card">
+    <button type="button" class="feature-trigger" aria-expanded="false"><span class="feature-icon">🧠</span><span class="feature-copy"><b>Xatolarimni takrorlash</b><small>Qiyin bo‘lgan savollarni qayta mashq qiling</small></span><span class="feature-chevron">⌄</span></button>
+    <div class="feature-actions hidden"><a class="feature-start" href="lesson.html?mode=review&v=20261208vocab1">Boshlash <span>→</span></a><button type="button" class="feature-later">Keyinroq</button></div>
+   </article>
+   <article class="feature-card">
+    <button type="button" class="feature-trigger" aria-expanded="false"><span class="feature-icon">🤖</span><span class="feature-copy"><b>AI Mentor</b><small>Savol bering, suhbat qiling va xatolaringizni tuzating</small></span><span class="feature-chevron">⌄</span></button>
+    <div class="feature-actions hidden"><a class="feature-start" href="chat.html?v=20261208scenarios1">Boshlash <span>→</span></a><button type="button" class="feature-later">Keyinroq</button></div>
+   </article>
+  </section>
   <section class="panel" id="insightsPanel" style="margin:14px 0;background:#0d1b2e;border-color:#36516f">
    <div class="eyebrow">Shaxsiy rivojlanish markazi</div>
    <div class="insight-grid">
@@ -111,7 +140,25 @@ const languageNames={english:"🇺🇸 English Mentor",turkish:"🇹🇷 Turkish
 function languageStorageKey(){return "sherry_language_"+String(tg?.initDataUnsafe?.user?.id||"student");}
 function getChosenLanguage(fallback="english"){try{return localStorage.getItem(languageStorageKey())||fallback;}catch{return fallback;}}
 function setChosenLanguage(lang){if(!["english","turkish","russian"].includes(lang))return;try{localStorage.setItem(languageStorageKey(),lang);}catch{}document.querySelectorAll("[data-language]").forEach(b=>b.classList.toggle("active",b.dataset.language===lang));}
-function setupLanguageSwitch(fallback="english"){const current=getChosenLanguage(fallback);setChosenLanguage(current);document.querySelectorAll("[data-language]").forEach(b=>b.addEventListener("click",()=>{const next=b.dataset.language;if(next===getChosenLanguage(fallback))return;setChosenLanguage(next);location.reload();}));return current;}
+function setupLanguageSwitch(fallback="english"){const current=getChosenLanguage(fallback);setChosenLanguage(current);document.querySelectorAll("[data-language]").forEach(b=>b.addEventListener("click",()=>{const next=b.dataset.language;if(next===getChosenLanguage(fallback))return;setChosenLanguage(next);location.re
+function setupFeaturePanels(){
+ const cards=[...document.querySelectorAll(".feature-card")];
+ cards.forEach(card=>{
+  const trigger=card.querySelector(".feature-trigger");
+  const actions=card.querySelector(".feature-actions");
+  trigger.addEventListener("click",()=>{
+   const willOpen=actions.classList.contains("hidden");
+   cards.forEach(other=>{other.querySelector(".feature-actions").classList.add("hidden");other.querySelector(".feature-trigger").setAttribute("aria-expanded","false");});
+   if(willOpen){actions.classList.remove("hidden");trigger.setAttribute("aria-expanded","true");}
+  });
+  card.querySelector(".feature-later").addEventListener("click",()=>{
+   actions.classList.add("hidden");trigger.setAttribute("aria-expanded","false");
+  });
+ });
+}
+
+setupFeaturePanels();
+load();}));return current;}
 function showMessage(text,type="wait"){$("loading").classList.add("hidden");$("dashboard").classList.add("hidden");$("messagePanel").classList.remove("hidden");$("message").className="status "+type;$("message").textContent=text;}
 async function load(){
  if(!tg?.initData){showMessage("Kabinetga kirish uchun SHERRY AI TEACHER botini Telegram ichida oching.","error");return;}
