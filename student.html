@@ -15,7 +15,21 @@ main{max-width:520px;margin:auto}.logo{text-align:center;font-size:42px;margin:2
 .status{padding:15px;border-radius:13px;background:#123b35;color:#9af0d6;line-height:1.6}.status.wait{background:#423719;color:#ffe29a}.status.error{background:#472432;color:#ffb8c4}
 button{width:100%;border:0;border-radius:12px;padding:15px;margin-top:12px;background:linear-gradient(90deg,#168de0,#635ce8);color:white;font-size:15px;font-weight:bold;cursor:pointer}
 button.secondary{background:#263b58;color:#e1ebfa}a.action{display:block;width:100%;box-sizing:border-box;text-decoration:none;text-align:center;border-radius:12px;padding:15px;margin-top:12px;background:#263b58;color:#e1ebfa;font-size:15px;font-weight:bold;cursor:pointer}a.action:active{opacity:.75}.small{text-align:center;color:#8196b1;font-size:12px;line-height:1.6;margin-top:22px}
-.hidden{display:none!important}.language-switch{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin:14px auto 18px}.language-switch button{width:auto;flex:1;min-width:92px;margin:0;padding:10px 8px;border:1px solid #36516f;border-radius:11px;background:#0d1b2e;color:#d9eaff;font-size:13px;font-weight:bold;cursor:pointer}.language-switch button.active{background:linear-gradient(90deg,#168de0,#635ce8);border-color:#70c6ff;color:#fff}
+.hidden{display:none!important}
+.insight-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}
+.insight-card{background:#0d1b2e;border:1px solid #263d59;border-radius:12px;padding:13px;min-width:0}
+.insight-card span{display:block;color:var(--muted);font-size:11px;margin-bottom:7px}
+.insight-card b{font-size:21px}
+.progress-track{height:9px;background:#263b58;border-radius:20px;overflow:hidden;margin:9px 0}
+.progress-fill{height:100%;background:linear-gradient(90deg,#168de0,#25c997);border-radius:20px;width:0}
+.week-bars{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;align-items:end;height:92px;margin-top:14px}
+.week-day{display:flex;flex-direction:column;align-items:center;justify-content:end;gap:6px;height:100%;font-size:10px;color:var(--muted)}
+.week-column{width:100%;max-width:28px;min-height:4px;background:#24466a;border-radius:7px 7px 3px 3px}
+.week-column.active{background:linear-gradient(180deg,#25c997,#168de0)}
+.achievement-list{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.achievement{font-size:11px;padding:7px 9px;border-radius:20px;background:#183653;border:1px solid #36516f;color:#d8ebff}
+.achievement.locked{opacity:.42;filter:grayscale(1)}
+.language-switch{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin:14px auto 18px}.language-switch button{width:auto;flex:1;min-width:92px;margin:0;padding:10px 8px;border:1px solid #36516f;border-radius:11px;background:#0d1b2e;color:#d9eaff;font-size:13px;font-weight:bold;cursor:pointer}.language-switch button.active{background:linear-gradient(90deg,#168de0,#635ce8);border-color:#70c6ff;color:#fff}
  .nav-back{display:inline-flex;align-items:center;justify-content:center;min-width:104px;padding:10px 15px;margin:0 0 12px;border:1px solid #36516f;border-radius:11px;background:#193653;color:#eaf5ff;text-decoration:none;font-size:14px;font-weight:bold;cursor:pointer}.nav-back:active{opacity:.75}</style>
 </head>
 <body>
@@ -52,6 +66,22 @@ button.secondary{background:#263b58;color:#e1ebfa}a.action{display:block;width:1
   <a class="action" href="lesson.html?mode=review&v=20261208multilangfix1">🧠 Xatolarimni takrorlash</a>
   <a class="action" href="chat.html?v=20261208c">🤖 AI Mentor bilan suhbat</a>
   <div class="status wait" id="memorySummary" style="margin-top:14px">AI Ustoz xotirasi yuklanmoqda…</div>
+  <section class="panel" id="insightsPanel" style="margin:14px 0;background:#0d1b2e;border-color:#36516f">
+   <div class="eyebrow">Shaxsiy rivojlanish markazi</div>
+   <div class="insight-grid">
+    <div class="insight-card"><span>O‘quv kursi</span><b id="courseProgress">0%</b></div>
+    <div class="insight-card"><span>Ketma-ket faol kunlar</span><b id="streakCount">0 🔥</b></div>
+    <div class="insight-card"><span>Oxirgi natijalar o‘rtachasi</span><b id="averageScore">—</b></div>
+    <div class="insight-card"><span>Eng yaxshi natija</span><b id="bestScore">—</b></div>
+   </div>
+   <div style="margin-top:16px;font-size:13px;color:#d9eaff">300 kunlik kurs bajarilishi</div>
+   <div class="progress-track"><div class="progress-fill" id="courseProgressBar"></div></div>
+   <div class="small" id="progressCaption" style="text-align:left;margin:0">Dars natijalari yuklanmoqda…</div>
+   <div style="margin-top:17px;font-size:13px;color:#d9eaff">Oxirgi 7 kunlik faollik</div>
+   <div class="week-bars" id="weeklyActivity"></div>
+   <div style="margin-top:17px;font-size:13px;color:#d9eaff">Sizning yutuqlaringiz</div>
+   <div class="achievement-list" id="achievementList"></div>
+  </section>
   <p class="small">12 ta savol orqali dastlabki til darajangiz aniqlanadi. Natija profilingizga saqlanadi.</p>
  </section>
  <section id="messagePanel" class="panel hidden"><div id="message" class="status"></div><button class="secondary" onclick="location.href='index.html'">Bosh sahifaga qaytish</button></section>
@@ -95,7 +125,26 @@ async function load(){
   else showMessage("Siz hali ro‘yxatdan o‘tmagansiz. Avval bosh sahifadan ariza yuboring.","error");
  }catch(e){showMessage("Server bilan aloqa o‘rnatilmadi. Internetni tekshirib qayta urinib ko‘ring.","error");}
 }
-async function loadTeacherMemory(language){try{const r=await fetch(TEACHER_API,{method:"POST",headers:{"Content-Type":"application/json","apikey":KEY},body:JSON.stringify({action:"dashboard",initData:tg.initData,language})});const d=await r.json();if(!r.ok)throw new Error();$("studentLevel").textContent=d.level||"A1";const n=d.weaknesses?.length||0;const done=d.lessons_completed||0;const day=d.day_number||1;const topic=d.day_topic||"Kundalik mavzu";$("memorySummary").textContent=`📅 O‘quv reja: ${day}/300-kun — ${topic}. O‘zlashtirilgan kunlar: ${d.completed_days||0}. Darslar: ${done}. `+(n?`🧠 Takrorlash kerak bo‘lgan xatolar: ${n}.`:"🧠 Hozircha takrorlanadigan xatolar aniqlanmadi."); }catch(e){$("memorySummary").textContent="🧠 AI Ustoz xotirasi tayyor.";}}
+function tashkentDateKey(value){const parts=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Tashkent",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date(value));const get=t=>parts.find(p=>p.type===t)?.value||"00";return get("year")+"-"+get("month")+"-"+get("day");}
+function dateKeyOffset(offset){const now=new Date();const p=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Tashkent",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(now);const y=Number(p.find(x=>x.type==="year").value),m=Number(p.find(x=>x.type==="month").value),d=Number(p.find(x=>x.type==="day").value);const x=new Date(Date.UTC(y,m-1,d+offset));return x.toISOString().slice(0,10);}
+function renderInsights(d){
+ const rows=Array.isArray(d.progress)?d.progress:[];const scores=rows.map(x=>Number(x.score)).filter(x=>Number.isFinite(x)&&x>=0&&x<=100);
+ const avg=scores.length?Math.round(scores.reduce((a,b)=>a+b,0)/scores.length):null;const best=scores.length?Math.max(...scores):null;
+ const completed=Math.max(0,Math.min(300,Number(d.completed_days)||0));const pct=Math.round(completed/300*100);
+ $("courseProgress").textContent=pct+"%";$("courseProgressBar").style.width=pct+"%";$("progressCaption").textContent=completed+" / 300 kun yakunlangan · Joriy kun: "+(d.day_number||1);
+ $("averageScore").textContent=avg===null?"—":avg+"%";$("bestScore").textContent=best===null?"—":best+"%";
+ const activity=new Set(rows.filter(x=>x.created_at).map(x=>tashkentDateKey(x.created_at)));let streak=0;let offset=0;
+ if(!activity.has(dateKeyOffset(0))&&!activity.has(dateKeyOffset(-1)))offset=0;
+ else {if(!activity.has(dateKeyOffset(0)))offset=-1;for(let i=0;i<365;i++){if(activity.has(dateKeyOffset(offset-i)))streak++;else break;}}
+ $("streakCount").textContent=streak+" 🔥";
+ const dayLabels=["Du","Se","Cho","Pa","Ju","Sha","Ya"];const bars=[];
+ for(let i=6;i>=0;i--){const key=dateKeyOffset(-i);const dayRows=rows.filter(x=>x.created_at&&tashkentDateKey(x.created_at)===key);const val=dayRows.length?Math.max(12,Math.round(dayRows.reduce((a,x)=>a+(Number(x.score)||0),0)/dayRows.length)):0;const date=new Date(key+"T12:00:00+05:00");const label=dayLabels[(date.getDay()+6)%7];bars.push({key,label,val,active:dayRows.length>0});}
+ $("weeklyActivity").innerHTML=bars.map(x=>'<div class="week-day"><div class="week-column '+(x.active?"active":"")+'" style="height:'+Math.max(4,x.val*.65)+'px" title="'+x.val+'%"></div><span>'+x.label+'</span></div>').join("");
+ const lessons=Number(d.lessons_completed)||0;const mistakes=(d.weaknesses||[]).length;
+ const badges=[["🌱 Birinchi qadam",lessons>=1],["📚 7 ta dars",lessons>=7],["🔥 3 kunlik faollik",streak>=3],["🎯 80% natija",avg!==null&&avg>=80],["🧠 Xatolar ustida ishlash",mistakes===0&&rows.length>0]];
+ $("achievementList").innerHTML=badges.map(x=>'<span class="achievement '+(x[1]?"":"locked")+'">'+x[0]+'</span>').join("");
+}
+async function loadTeacherMemory(language){try{const r=await fetch(TEACHER_API,{method:"POST",headers:{"Content-Type":"application/json","apikey":KEY},body:JSON.stringify({action:"dashboard",initData:tg.initData,language})});const d=await r.json();if(!r.ok)throw new Error();$("studentLevel").textContent=d.level||"A1";const n=d.weaknesses?.length||0;const done=d.lessons_completed||0;const day=d.day_number||1;const topic=d.day_topic||"Kundalik mavzu";$("memorySummary").textContent=`📅 O‘quv reja: ${day}/300-kun — ${topic}. O‘zlashtirilgan kunlar: ${d.completed_days||0}. Oxirgi natijalardagi darslar: ${done}. `+(n?`🧠 Takrorlash kerak bo‘lgan xatolar: ${n}.`:"🧠 Hozircha takrorlanadigan xatolar aniqlanmadi.");renderInsights(d);}catch(e){$("memorySummary").textContent="🧠 AI Ustoz xotirasi hozircha yuklanmadi. Sahifani yangilab ko‘ring.";}}
 load();
 </script>
 </body>
