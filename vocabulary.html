@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SHERRY AI TEACHER — Shaxsiy lug‘at</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{color-scheme:dark;--bg:#081426;--panel:#13243b;--line:#29415f;--muted:#a9bdd5;--text:#f5f8ff;--blue:#329bea;--green:#25c997}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:18px 14px;background:radial-gradient(circle at top,#18395f,#081426 62%);font-family:Arial,sans-serif;color:var(--text)}
+main{max-width:680px;margin:auto}.nav-back{display:inline-flex;align-items:center;justify-content:center;padding:10px 15px;margin:0 0 12px;border:1px solid #36516f;border-radius:11px;background:#193653;color:#eaf5ff;text-decoration:none;font-size:14px;font-weight:bold}
+h1{text-align:center;font-size:23px;margin:8px 0}.sub{text-align:center;color:var(--muted);font-size:13px;margin:8px 0 18px}
+.panel,.word-card{background:rgba(19,36,59,.96);border:1px solid var(--line);border-radius:16px;padding:15px;margin:12px 0}
+.language-switch{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin:14px auto}.language-switch button{flex:1;min-width:90px;padding:10px 7px;border:1px solid #36516f;border-radius:11px;background:#0d1b2e;color:#d9eaff;font-size:13px;font-weight:bold}.language-switch button.active{background:linear-gradient(90deg,#168de0,#635ce8);color:white}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:#0d1b2e;border:1px solid #263d59;border-radius:12px;padding:12px;text-align:center}.stat b{display:block;font-size:22px}.stat span{font-size:11px;color:var(--muted)}
+input{width:100%;padding:13px;border:1px solid #36516f;border-radius:12px;background:#0b1b30;color:white;font-size:15px;margin-top:10px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.toolbar button,.word-actions button{border:0;border-radius:10px;padding:10px 12px;background:#263b58;color:#eaf5ff;font-weight:bold;cursor:pointer}.toolbar button.active{background:#17649a}
+.word-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.word-title{font-size:19px;font-weight:bold}.translation{color:#8dd0ff;margin-top:5px}.tag{font-size:11px;color:#b9d8f6;background:#183653;border:1px solid #36516f;padding:6px 8px;border-radius:20px;white-space:nowrap}
+.details{font-size:13px;color:#d7e4f4;line-height:1.65;margin-top:12px;white-space:pre-wrap}.details b{color:#8fcaff}.word-actions{display:flex;gap:8px;margin-top:13px}.word-actions button{flex:1}.word-actions .known{background:#12614f;color:#d9fff2}.word-actions .again{background:#563c28;color:#ffe2bd}
+.notice{padding:13px;border-radius:12px;background:#123b35;color:#9af0d6;line-height:1.5;font-size:13px}.error{background:#472432;color:#ffb8c4}.empty{text-align:center;color:var(--muted);padding:28px 12px}.hidden{display:none!important}
+@media(max-width:420px){.stats{gap:5px}.stat{padding:9px 5px}.stat b{font-size:19px}.word-title{font-size:17px}}
+</style></head>
+<body><main>
+<a class="nav-back" href="student.html?v=20261208dashboard1">← Orqaga</a>
+<h1>✦ SHERRY AI TEACHER</h1><p class="sub">Sizning shaxsiy aqlli lug‘atingiz</p>
+<div class="language-switch" id="languageSwitch"><button data-language="english">🇺🇸 English</button><button data-language="turkish">🇹🇷 Türkçe</button><button data-language="russian">🇷🇺 Русский</button></div>
+<section class="panel"><div class="stats"><div class="stat"><b id="totalCount">—</b><span>Jami so‘zlar</span></div><div class="stat"><b id="dueCount">—</b><span>Takrorlash vaqti</span></div><div class="stat"><b id="masteredCount">—</b><span>O‘zlashtirilgan</span></div></div><input id="search" type="search" placeholder="So‘z yoki tarjima bo‘yicha qidirish…"><div class="toolbar"><button id="dueToggle" type="button">⏰ Takrorlash kerak</button><button id="allToggle" class="active" type="button">Barcha so‘zlar</button><button id="refresh" type="button">↻ Yangilash</button></div></section>
+<div id="notice" class="notice">Lug‘at yuklanmoqda…</div><section id="wordList"></section>
+<p class="sub">Yangi so‘zlarni individual dars ichidagi lug‘at kartasidan “Shaxsiy lug‘atga saqlash” orqali qo‘shing.</p>
+</main>
+<script>
+const tg=window.Telegram?.WebApp;if(tg){tg.ready();tg.expand();}
+const API="https://stqhjvahxmxttmpsghhc.supabase.co/functions/v1/vocabulary",KEY="sb_publishable_0j2ivGZqcexklMmRUDrhxg__3bO6KXt";
+const $=id=>document.getElementById(id);const names={english:"🇺🇸 English",turkish:"🇹🇷 Türkçe",russian:"🇷🇺 Русский"};
+function langKey(){return "sherry_language_"+String(tg?.initDataUnsafe?.user?.id||"student");}
+function getLanguage(){try{return localStorage.getItem(langKey())||"english"}catch{return "english"}}
+let language=getLanguage(),words=[],dueOnly=false;
+function setupLanguage(){document.querySelectorAll("[data-language]").forEach(b=>{b.classList.toggle("active",b.dataset.language===language);b.onclick=()=>{if(!["english","turkish","russian"].includes(b.dataset.language))return;try{localStorage.setItem(langKey(),b.dataset.language)}catch{}location.reload()}});}
+async function call(payload){if(!tg?.initData)throw new Error("Lug‘atni Telegram botining ichidan oching.");const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json","apikey":KEY},body:JSON.stringify({...payload,initData:tg.initData,language})});const d=await r.json().catch(()=>({}));if(!r.ok||!d.success)throw new Error(d.error||"Server bilan aloqa xatosi.");return d;}
+function addText(parent,tag,cls,value){const el=document.createElement(tag);if(cls)el.className=cls;el.textContent=value||"";parent.append(el);return el;}
+function render(){
+ const q=$("search").value.trim().toLocaleLowerCase();const now=Date.now();
+ const shown=words.filter(w=>(!dueOnly||new Date(w.next_review_at).getTime()<=now)&&(String(w.word||"").toLocaleLowerCase().includes(q)||String(w.translation||"").toLocaleLowerCase().includes(q)));
+ const list=$("wordList");list.replaceChildren();
+ if(!shown.length){addText(list,"div","empty",words.length?"Qidiruv bo‘yicha so‘z topilmadi.":"Hozircha lug‘atingiz bo‘sh. Darsdagi yangi so‘zlarni shaxsiy lug‘atga saqlang.");return;}
+ shown.forEach(w=>{
+  const card=addText(list,"article","word-card","");const head=addText(card,"div","word-head","");
+  const left=addText(head,"div","","");addText(left,"div","word-title",w.word);addText(left,"div","translation",w.translation);
+  const due=new Date(w.next_review_at);const isDue=due.getTime()<=now;addText(head,"span","tag",isDue?"⏰ Takrorlash vaqti":w.status==="mastered"?"✓ O‘zlashtirilgan":"Keyinroq");
+  const details=addText(card,"div","details","");
+  const lines=[];if(w.pronunciation)lines.push("Talaffuz: "+w.pronunciation);if(w.part_of_speech)lines.push("So‘z turkumi: "+w.part_of_speech);if(w.definition)lines.push("Ma’nosi: "+w.definition);if(w.usage)lines.push("Ishlatilishi: "+w.usage);
+  if(Array.isArray(w.examples))w.examples.slice(0,3).forEach((x,i)=>lines.push("Misol "+(i+1)+": "+(typeof x==="string"?x:(x.target||"")+(x.translation?" — "+x.translation:""))));if(w.memory_tip)lines.push("Eslab qolish: "+w.memory_tip);
+  details.textContent=lines.join("\n");
+  const actions=addText(card,"div","word-actions","");const again=addText(actions,"button","again","🔁 Yana takrorlash");again.type="button";const known=addText(actions,"button","known","✓ Bilaman");known.type="button";
+  again.onclick=()=>review(w.id,"again",again,known);known.onclick=()=>review(w.id,"known",known,again);
+ });
+}
+async function review(id,result,button,other){button.disabled=true;other.disabled=true;try{await call({action:"review",id,result});await load();}catch(e){$("notice").className="notice error";$("notice").textContent=e.message;button.disabled=false;other.disabled=false;}}
+async function load(){try{$("notice").className="notice";$("notice").textContent="Lug‘at yangilanmoqda…";const d=await call({action:"list"});words=Array.isArray(d.words)?d.words:[];$("totalCount").textContent=d.total??words.length;$("dueCount").textContent=d.due_count??0;$("masteredCount").textContent=d.mastered_count??0;$("notice").textContent=words.length?"So‘zlaringiz saqlangan. Takrorlash tugmalari bilimni mustahkamlashga yordam beradi.":"Lug‘atingizga hali so‘z qo‘shilmagan.";render();}catch(e){$("notice").className="notice error";$("notice").textContent=e.message;}}
+$("search").addEventListener("input",render);$("dueToggle").onclick=()=>{dueOnly=true;$("dueToggle").classList.add("active");$("allToggle").classList.remove("active");render();};$("allToggle").onclick=()=>{dueOnly=false;$("allToggle").classList.add("active");$("dueToggle").classList.remove("active");render();};$("refresh").onclick=load;
+setupLanguage();load();
+</script></body></html>
