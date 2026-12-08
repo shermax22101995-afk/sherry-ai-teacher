@@ -25,3 +25,8 @@ jobs:
           node-version: 22
       - name: Validate inline JavaScript
         run: node scripts/check-inline-js.mjs
+      - name: Smoke-test deployed Edge Functions
+        env:
+          SUPABASE_URL: https://stqhjvahxmxttmpsghhc.supabase.co
+          SUPABASE_ANON_KEY: sb_publishable_0j2ivGZqcexklMmRUDrhxg__3bO6KXt
+        run: node scripts/smoke-edge-functions.mjs
