@@ -31,7 +31,16 @@ function speakText(text){
 }
 function bubble(text,role){
  const d=document.createElement("div");d.className="bubble "+(role==="user"?"user":"model");
- const body=document.createElement("div");body.textContent=text;d.append(body);
+ const body=document.createElement("div");
+ text.split("\\n").forEach((line,i)=>{
+  if(i)body.append(document.createElement("br"));
+  const parts=line.split(/(\\*\\*[^*]+\\*\\*)/g);
+  parts.forEach(part=>{
+   if(part.startsWith("**")&&part.endsWith("**")&&part.length>4){const strong=document.createElement("strong");strong.textContent=part.slice(2,-2);strong.style.color="#ffffff";body.append(strong);}
+   else body.append(document.createTextNode(part));
+  });
+ });
+ d.append(body);
  if(role!=="user"){
   const tools=document.createElement("div");tools.className="bubble-tools";
   const play=document.createElement("button");play.type="button";play.textContent="🔊 Ovozli eshitish";play.onclick=()=>speakText(text);
