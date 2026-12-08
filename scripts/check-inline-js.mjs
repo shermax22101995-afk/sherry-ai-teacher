@@ -29,15 +29,15 @@ for (const page of pages) {
       new Function(source);
     } catch (error) {
       failures += 1;
-      console.error(\`FAIL \${page.name} inline script #\${pageScripts}: \${error.message}\`);
+      console.error("FAIL " + page.name + " inline script #" + pageScripts + ": " + error.message);
     }
   }
-  console.log(\`CHECK \${page.name}: \${pageScripts} inline script(s)\`);
+  console.log("CHECK " + page.name + ": " + pageScripts + " inline script(s)");
 }
 
-console.log(\`Checked \${pages.length} HTML page(s), \${checkedScripts} inline script(s).\`);
+console.log("Checked " + pages.length + " HTML page(s), " + checkedScripts + " inline script(s).");
 if (failures > 0) {
-  console.error(\`Found \${failures} JavaScript syntax error(s).\`);
+  console.error("Found " + failures + " JavaScript syntax error(s).");
   process.exit(1);
 }
 console.log("All inline JavaScript syntax checks passed.");
