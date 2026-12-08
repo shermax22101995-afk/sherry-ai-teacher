@@ -20,7 +20,7 @@ input{width:100%;padding:13px;border:1px solid #36516f;border-radius:12px;backgr
 @media(max-width:420px){.stats{gap:5px}.stat{padding:9px 5px}.stat b{font-size:19px}.word-title{font-size:17px}}
 </style></head>
 <body><main>
-<a class="nav-back" href="student.html?v=20261208dashboard1">← Orqaga</a>
+<a class="nav-back" href="student.html" onclick="event.preventDefault();returnToDashboardFresh()">← Orqaga</a>
 <h1>✦ SHERRY AI TEACHER</h1><p class="sub">Sizning shaxsiy aqlli lug‘atingiz</p>
 <div class="language-switch" id="languageSwitch"><button data-language="english">🇺🇸 English</button><button data-language="turkish">🇹🇷 Türkçe</button><button data-language="russian">🇷🇺 Русский</button></div>
 <section class="panel"><div class="stats"><div class="stat"><b id="totalCount">—</b><span>Jami so‘zlar</span></div><div class="stat"><b id="dueCount">—</b><span>Takrorlash vaqti</span></div><div class="stat"><b id="masteredCount">—</b><span>O‘zlashtirilgan</span></div></div><input id="search" type="search" placeholder="So‘z yoki tarjima bo‘yicha qidirish…"><div class="toolbar"><button id="dueToggle" type="button">⏰ Takrorlash kerak</button><button id="allToggle" class="active" type="button">Barcha so‘zlar</button><button id="refresh" type="button">↻ Yangilash</button></div></section>
@@ -28,6 +28,8 @@ input{width:100%;padding:13px;border:1px solid #36516f;border-radius:12px;backgr
 <p class="sub">Yangi so‘zlarni individual dars ichidagi lug‘at kartasidan “Shaxsiy lug‘atga saqlash” orqali qo‘shing.</p>
 </main>
 <script>
+function returnToDashboardFresh(){location.replace("student.html?refresh="+Date.now());}
+
 const tg=window.Telegram?.WebApp;if(tg){tg.ready();tg.expand();}
 const API="https://stqhjvahxmxttmpsghhc.supabase.co/functions/v1/vocabulary",KEY="sb_publishable_0j2ivGZqcexklMmRUDrhxg__3bO6KXt";
 const $=id=>document.getElementById(id);const names={english:"🇺🇸 English",turkish:"🇹🇷 Türkçe",russian:"🇷🇺 Русский"};
