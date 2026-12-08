@@ -154,8 +154,19 @@ function setupFeaturePanels(){
   card.querySelector(".feature-later").addEventListener("click",()=>{
    actions.classList.add("hidden");trigger.setAttribute("aria-expanded","false");
   });
+  card.querySelector(".feature-start").addEventListener("click",()=>{
+   actions.classList.add("hidden");trigger.setAttribute("aria-expanded","false");
+  });
  });
 }
+function closeAllFeaturePanels(){
+ document.querySelectorAll(".feature-card").forEach(card=>{
+  card.querySelector(".feature-actions")?.classList.add("hidden");
+  card.querySelector(".feature-trigger")?.setAttribute("aria-expanded","false");
+ });
+}
+window.addEventListener("pageshow",()=>closeAllFeaturePanels());
+window.addEventListener("pagehide",()=>closeAllFeaturePanels());
 
 setupFeaturePanels();
 load();}));return current;}
