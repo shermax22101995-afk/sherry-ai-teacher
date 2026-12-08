@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache,no-store,must-revalidate">
+<title>SHERRY AI TEACHER — Sertifikat tekshiruvi</title>
+<style>
+:root{color-scheme:dark;font-family:Inter,Arial,sans-serif;background:#031414;color:#f1fffc}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:24px 14px;background:radial-gradient(ellipse at 15% 0%,#07594d,transparent 38%),linear-gradient(145deg,#031414,#031f23 55%,#020d18)}
+main{max-width:620px;margin:0 auto}.card{margin-top:22px;padding:22px;border:1px solid rgba(36,231,177,.34);border-radius:22px;background:linear-gradient(145deg,rgba(4,54,51,.9),rgba(4,27,39,.96));box-shadow:0 20px 50px #0005}
+h1{font-size:25px;margin:12px 0}.sub{color:#a7c9c6;line-height:1.6}.logo{font-size:32px;color:#19e6a2}
+input{width:100%;padding:15px;margin:12px 0;background:#041e27;color:white;border:1px solid #237a70;border-radius:13px;font-size:16px}
+button{width:100%;padding:14px;border:1px solid #42dfb0;border-radius:13px;background:linear-gradient(110deg,#00bd91,#087d91);color:white;font-weight:700;font-size:15px}
+.result{margin-top:16px;padding:14px;border:1px solid #27766a;border-radius:14px;background:#062a2b;line-height:1.8;overflow-wrap:anywhere}.hidden{display:none}.bad{border-color:#a74b4b;color:#ffcaca}
+</style></head>
+<body><main>
+<a href="index.html" style="color:#72f5d0;text-decoration:none">← Bosh sahifa</a>
+<div class="card"><div class="logo">✦ SHERRY AI TEACHER</div><h1>Sertifikat haqiqiyligini tekshirish</h1>
+<p class="sub">Sertifikat raqami yoki tekshiruv kodini kiriting. Tizim sertifikat bazasidan holatini tekshiradi.</p>
+<input id="code" maxlength="48" autocomplete="off" placeholder="Masalan: SHERRY-2026-00001">
+<button id="check">Tekshirish</button><div id="result" class="result hidden" aria-live="polite"></div>
+</div></main>
+<script>
+const API="https://stqhjvahxmxttmpsghhc.supabase.co/functions/v1/learning-hub";
+const KEY="sb_publishable_0j2ivGZqcexklMmRUDrhxg__3bO6KXt";
+const $=id=>document.getElementById(id);
+$("check").addEventListener("click",async()=>{
+ const code=$("code").value.trim(),box=$("result");box.classList.remove("hidden","bad");box.textContent="Tekshirilmoqda…";
+ if(!code){box.textContent="Sertifikat raqamini kiriting.";box.classList.add("bad");return;}
+ $("check").disabled=true;
+ try{const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json","apikey":KEY},body:JSON.stringify({action:"verify",code})});const d=await r.json();
+ if(!r.ok||!d.valid){box.textContent=d.message||"Sertifikat topilmadi yoki haqiqiy emas.";box.classList.add("bad");}
+ else{const c=d.certificate;box.innerHTML="<b>✓ HAQIQIY SERTIFIKAT</b><br>Raqam: "+esc(c.certificate_number)+"<br>O‘quvchi: "+esc(c.student_name)+"<br>Til: "+esc(c.language)+"<br>Daraja: "+esc(c.level)+"<br>Natija: "+Number(c.score)+"%<br>Berilgan sana: "+new Date(c.issued_at).toLocaleDateString("uz-UZ");}
+ }catch(e){box.textContent="Serverga ulanib bo‘lmadi. Keyinroq urinib ko‘ring.";box.classList.add("bad");}
+ finally{$("check").disabled=false;}
+});
+function esc(v){return String(v??"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;");}
+</script></body></html>
