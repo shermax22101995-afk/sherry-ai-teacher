@@ -129,11 +129,12 @@
       font-size: 12px;
       margin-top: 25px;
     }
-  </style>
+   .nav-back{display:inline-flex;align-items:center;justify-content:center;min-width:104px;padding:10px 15px;margin:0 0 12px;border:1px solid #36516f;border-radius:11px;background:#193653;color:#eaf5ff;text-decoration:none;font-size:14px;font-weight:bold;cursor:pointer}.nav-back:active{opacity:.75}</style>
 </head>
 
 <body>
 <div class="container">
+  <button class="nav-back" type="button" onclick="if(history.length>1)history.back();else if(window.Telegram?.WebApp)Telegram.WebApp.close();">← Orqaga</button>
 
   <div class="logo">✦</div>
   <h1>SHERRY AI TEACHER</h1>
