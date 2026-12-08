@@ -16,7 +16,7 @@ button:disabled{opacity:.4;cursor:not-allowed}.muted{color:#a9bdd5;font-size:12p
 .result{text-align:center}.score{font-size:42px;font-weight:bold;margin:18px 0 5px}.levelResult{font-size:34px;color:#7bd7ff;font-weight:bold;margin:12px}.note{background:#0d1b2e;padding:14px;border-radius:12px;color:#c3d5e9;line-height:1.6;font-size:13px;margin-top:16px}
 .language-switch{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin:14px auto 18px}.language-switch button{width:auto;flex:1;min-width:92px;margin:0;padding:10px 8px;border:1px solid #36516f;border-radius:11px;background:#0d1b2e;color:#d9eaff;font-size:13px;font-weight:bold;cursor:pointer}.language-switch button.active{background:linear-gradient(90deg,#168de0,#635ce8);border-color:#70c6ff;color:#fff} .nav-back{display:inline-flex;align-items:center;justify-content:center;min-width:104px;padding:10px 15px;margin:0 0 12px;border:1px solid #36516f;border-radius:11px;background:#193653;color:#eaf5ff;text-decoration:none;font-size:14px;font-weight:bold;cursor:pointer}.nav-back:active{opacity:.75}</style></head>
 <body><main>
-<a class="nav-back" href="student.html?v=20261208dashboard1">← Orqaga</a>
+<a class="nav-back" href="student.html" onclick="event.preventDefault();returnToDashboardFresh()">← Orqaga</a>
 <div class="logo">✦</div><h1>SHERRY AI TEACHER</h1><p class="sub">Bilim darajasini aniqlash testi</p><div class="language-switch" id="languageSwitch" aria-label="Dars tilini tanlang"><button type="button" data-language="english">🇺🇸 English</button><button type="button" data-language="turkish">🇹🇷 Türkçe</button><button type="button" data-language="russian">🇷🇺 Русский</button></div>
 <section id="loading" class="panel"><p style="text-align:center">Test tayyorlanmoqda…</p></section>
 <section id="quiz" class="panel hidden">
@@ -30,12 +30,14 @@ button:disabled{opacity:.4;cursor:not-allowed}.muted{color:#a9bdd5;font-size:12p
  <div class="level">TEST NATIJASI</div><div class="score" id="score">0%</div><div class="levelResult" id="resultLevel">A1</div>
  <div id="resultText">Natija saqlandi.</div>
  <div class="note">Bu dastlabki yozma diagnostika natijasi. To‘liq CEFR baholash uchun keyinchalik tinglab tushunish, gapirish va yozish topshiriqlari ham qo‘shiladi.</div>
- <button class="primary" onclick="location.href='student.html?v=20261208dashboard1'">O‘quvchi kabinetiga qaytish</button>
+ <button class="primary" onclick="returnToDashboardFresh()">O‘quvchi kabinetiga qaytish</button>
 </section>
 <section id="error" class="panel hidden"><p id="errorText"></p><button class="primary" onclick="location.reload()">Qayta urinish</button></section>
 <p class="muted">SHERRY AI TEACHER © 2026</p>
 </main>
 <script>
+function returnToDashboardFresh(){location.replace("student.html?refresh="+Date.now());}
+
 const tg=window.Telegram?.WebApp;if(tg){tg.ready();tg.expand();}
 const languageNames={english:"🇺🇸 English Mentor",turkish:"🇹🇷 Turkish Mentor",russian:"🇷🇺 Russian Mentor"};
 function languageStorageKey(){return "sherry_language_"+String(tg?.initDataUnsafe?.user?.id||"student");}
