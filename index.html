@@ -129,7 +129,36 @@
       font-size: 12px;
       margin-top: 25px;
     }
-   .nav-back{display:inline-flex;align-items:center;justify-content:center;min-width:104px;padding:10px 15px;margin:0 0 12px;border:1px solid #36516f;border-radius:11px;background:#193653;color:#eaf5ff;text-decoration:none;font-size:14px;font-weight:bold;cursor:pointer}.nav-back:active{opacity:.75}</style>
+   .nav-back{display:inline-flex;align-items:center;justify-content:center;min-width:104px;padding:10px 15px;margin:0 0 12px;border:1px solid #36516f;border-radius:11px;background:#193653;color:#eaf5ff;text-decoration:none;font-size:14px;font-weight:bold;cursor:pointer}.nav-back:active{opacity:.75}
+/* SHERRY AI TEACHER — Design 3: Emerald Glass */
+:root{color-scheme:dark;--sh-bg:#031b1b;--sh-panel:rgba(3,43,42,.84);--sh-line:rgba(36,231,177,.34);--sh-muted:#a7c9c6;--sh-text:#f1fffc;--sh-green:#19e6a2;--sh-teal:#00cfc2;--sh-blue:#168dff;--sh-purple:#8a45ff}
+body{color:var(--sh-text)!important;background:radial-gradient(ellipse at 12% 0%,#07594d 0,transparent 36%),radial-gradient(ellipse at 90% 20%,#073d52 0,transparent 32%),linear-gradient(145deg,#031414,#031f23 52%,#020d18)!important}
+.panel,.card,.word-card,.stat,.item,.insight-card,.learning-menu,.feature-card,.info-section,.note,.rule,.word,.feedback,.option,.chat,.empty,.notice{background:linear-gradient(145deg,rgba(4,54,51,.88),rgba(4,27,39,.94))!important;border-color:var(--sh-line)!important;box-shadow:0 10px 30px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.035)}
+.panel,.card,.word-card{border-radius:20px!important}
+h1,.title,.name,.section-title{color:#f5fffd}
+.sub,.subtitle,.muted,.small,.notice,.item span,.stat span{color:var(--sh-muted)!important}
+button,.primary,button.primary,#send{background:linear-gradient(110deg,#00bd91,#087d91)!important;color:#fff!important;border:1px solid rgba(91,255,211,.38)!important;box-shadow:0 5px 18px rgba(0,218,165,.17)}
+button.secondary,.nav-back,.toolbar button,.word-actions button,.tab{background:linear-gradient(120deg,#104b4a,#12354b)!important;color:#e9fffb!important;border:1px solid var(--sh-line)!important}
+button:active,a.action:active,.feature-start:active{transform:scale(.985)}
+input,textarea,select{background:#041e27!important;color:#f3fffc!important;border:1px solid rgba(46,215,184,.38)!important;border-radius:13px!important}
+input:focus,textarea:focus,select:focus{outline:2px solid rgba(25,230,162,.35)!important}
+a{color:#72f5d0}
+.language.selected,.option.selected,.tab.active{border-color:#25e8b0!important;background:linear-gradient(110deg,rgba(0,199,151,.24),rgba(0,117,151,.22))!important}
+.feature-card{border-radius:18px!important;overflow:hidden}
+.feature-card:nth-of-type(1){--feature:#19e6a2}
+.feature-card:nth-of-type(2){--feature:#16baff}
+.feature-card:nth-of-type(3){--feature:#9c68ff}
+.feature-card:nth-of-type(4){--feature:#ff9b35}
+.feature-card:nth-of-type(5){--feature:#00d4c2}
+.feature-trigger{background:transparent!important}
+.feature-icon{background:color-mix(in srgb,var(--feature,#19e6a2) 23%,#052a30)!important;border:1px solid color-mix(in srgb,var(--feature,#19e6a2) 58%,transparent);box-shadow:0 0 18px color-mix(in srgb,var(--feature,#19e6a2) 22%,transparent)}
+.feature-start{background:linear-gradient(110deg,var(--feature,#19e6a2),#087f91)!important;color:#fff!important;border:1px solid rgba(255,255,255,.2);box-shadow:0 4px 16px color-mix(in srgb,var(--feature,#19e6a2) 24%,transparent)}
+.feature-card:has(.feature-actions:not(.hidden)){border-color:var(--feature,#19e6a2)!important;box-shadow:0 0 24px color-mix(in srgb,var(--feature,#19e6a2) 16%,transparent)}
+.progress-track,.bar{background:#123b3b!important}.progress-fill,.fill{background:linear-gradient(90deg,#00d49c,#27f0c0)!important}
+.status{background:rgba(0,139,111,.18)!important;border:1px solid rgba(36,231,177,.24)}
+.user{background:linear-gradient(145deg,#087e83,#155b9a)!important}.model{background:linear-gradient(145deg,#064c48,#0b3548)!important}
+
+</style>
 </head>
 
 <body>
