@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="uz">
 <head>
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SHERRY AI TEACHER — O‘quvchi kabineti</title>
@@ -165,7 +168,7 @@ function closeAllFeaturePanels(){
   card.querySelector(".feature-trigger")?.setAttribute("aria-expanded","false");
  });
 }
-window.addEventListener("pageshow",()=>closeAllFeaturePanels());
+window.addEventListener("pageshow",(event)=>{closeAllFeaturePanels();if(event.persisted){location.reload();}});
 window.addEventListener("pagehide",()=>closeAllFeaturePanels());
 
 setupFeaturePanels();
@@ -174,7 +177,7 @@ function showMessage(text,type="wait"){$("loading").classList.add("hidden");$("d
 async function load(){
  if(!tg?.initData){showMessage("Kabinetga kirish uchun SHERRY AI TEACHER botini Telegram ichida oching.","error");return;}
  try{
-  const response=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json","apikey":KEY},body:JSON.stringify({initData:tg.initData})});
+  const response=await fetch(API,{method:"POST",cache:"no-store",headers:{"Content-Type":"application/json","apikey":KEY},body:JSON.stringify({initData:tg.initData})});
   const data=await response.json();
   if(!response.ok){
    const messages={blocked:"Hisobingiz bloklangan. Administrator bilan bog‘laning.",};
@@ -215,7 +218,7 @@ function renderInsights(d){
  const badges=[["🌱 Birinchi qadam",lessons>=1],["📚 7 ta dars",lessons>=7],["🔥 3 kunlik faollik",streak>=3],["🎯 80% natija",avg!==null&&avg>=80],["🧠 Xatolar ustida ishlash",mistakes===0&&rows.length>0]];
  $("achievementList").innerHTML=badges.map(x=>'<span class="achievement '+(x[1]?"":"locked")+'">'+x[0]+'</span>').join("");
 }
-async function loadTeacherMemory(language){try{const r=await fetch(TEACHER_API,{method:"POST",headers:{"Content-Type":"application/json","apikey":KEY},body:JSON.stringify({action:"dashboard",initData:tg.initData,language})});const d=await r.json();if(!r.ok)throw new Error();$("studentLevel").textContent=d.level||"A1";const n=d.weaknesses?.length||0;const done=d.lessons_completed||0;const day=d.day_number||1;const topic=d.day_topic||"Kundalik mavzu";$("memorySummary").textContent=`📅 O‘quv reja: ${day}/300-kun — ${topic}. O‘zlashtirilgan kunlar: ${d.completed_days||0}. Oxirgi natijalardagi darslar: ${done}. `+(n?`🧠 Takrorlash kerak bo‘lgan xatolar: ${n}.`:"🧠 Hozircha takrorlanadigan xatolar aniqlanmadi.");renderInsights(d);}catch(e){$("memorySummary").textContent="🧠 AI Ustoz xotirasi hozircha yuklanmadi. Sahifani yangilab ko‘ring.";}}
+async function loadTeacherMemory(language){try{const r=await fetch(TEACHER_API,{method:"POST",cache:"no-store",headers:{"Content-Type":"application/json","apikey":KEY},body:JSON.stringify({action:"dashboard",initData:tg.initData,language})});const d=await r.json();if(!r.ok)throw new Error();$("studentLevel").textContent=d.level||"A1";const n=d.weaknesses?.length||0;const done=d.lessons_completed||0;const day=d.day_number||1;const topic=d.day_topic||"Kundalik mavzu";$("memorySummary").textContent=`📅 O‘quv reja: ${day}/300-kun — ${topic}. O‘zlashtirilgan kunlar: ${d.completed_days||0}. Oxirgi natijalardagi darslar: ${done}. `+(n?`🧠 Takrorlash kerak bo‘lgan xatolar: ${n}.`:"🧠 Hozircha takrorlanadigan xatolar aniqlanmadi.");renderInsights(d);}catch(e){$("memorySummary").textContent="🧠 AI Ustoz xotirasi hozircha yuklanmadi. Sahifani yangilab ko‘ring.";}}
 load();
 </script>
 </body>
