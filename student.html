@@ -16,6 +16,14 @@ main{max-width:520px;margin:auto}.logo{text-align:center;font-size:42px;margin:2
 button{width:100%;border:0;border-radius:12px;padding:15px;margin-top:12px;background:linear-gradient(90deg,#168de0,#635ce8);color:white;font-size:15px;font-weight:bold;cursor:pointer}
 button.secondary{background:#263b58;color:#e1ebfa}a.action{display:block;width:100%;box-sizing:border-box;text-decoration:none;text-align:center;border-radius:12px;padding:15px;margin-top:12px;background:#263b58;color:#e1ebfa;font-size:15px;font-weight:bold;cursor:pointer}a.action:active{opacity:.75}.small{text-align:center;color:#8196b1;font-size:12px;line-height:1.6;margin-top:22px}
 .hidden{display:none!important}
+.info-section{margin:14px 0;border:1px solid #36516f;border-radius:15px;background:#0d1b2e;overflow:hidden}
+.info-section summary{list-style:none;cursor:pointer;padding:15px 16px;color:#d9eaff;font-size:14px;font-weight:bold}
+.info-section summary::-webkit-details-marker{display:none}
+.info-section summary:after{content:"＋";float:right;color:#7fc4ff;font-size:17px}
+.info-section[open] summary:after{content:"−"}
+.info-content{padding:0 14px 14px;border-top:1px solid #263d59}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+
 .insight-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}
 .insight-card{background:#0d1b2e;border:1px solid #263d59;border-radius:12px;padding:13px;min-width:0}
 .insight-card span{display:block;color:var(--muted);font-size:11px;margin-bottom:7px}
@@ -47,26 +55,30 @@ button.secondary{background:#263b58;color:#e1ebfa}a.action{display:block;width:1
    <div class="item"><span>O‘rganilayotgan til</span><b id="studentLanguage">—</b></div>
    <div class="item"><span>Hozirgi daraja</span><b id="studentLevel">Aniqlanmagan</b></div>
    <div class="item"><span>Street Mentor</span><b id="studentMode">O‘chiq</b></div>
-   <div class="item"><span>Kunlik reja</span><b>30 daqiqa</b></div>
   </div>
-  <div class="panel" style="margin:14px 0;background:#0d1b2e;border-color:#36516f">
-   <div class="eyebrow">30 daqiqalik kunlik dastur</div>
-   <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px">
-    <div class="item"><span>10 daqiqa</span><b>📘 Yangi dars</b></div>
-    <div class="item"><span>5 daqiqa</span><b>🧠 Lug‘at</b></div>
-    <div class="item"><span>5 daqiqa</span><b>✍️ Grammatika</b></div>
-    <div class="item"><span>5 daqiqa</span><b>🗣 Tinglash va gapirish</b></div>
-    <div class="item" style="grid-column:1/-1"><span>5 daqiqa</span><b>🎯 Yakuniy test va xatolarni takrorlash</b></div>
+
+  <details class="info-section">
+   <summary>ℹ️ Ma’lumot — kunlik dastur va o‘quv reja</summary>
+   <div class="info-content">
+    <div class="eyebrow">30 daqiqalik kunlik dastur</div>
+    <div class="info-grid">
+     <div class="item"><span>10 daqiqa</span><b>📘 Yangi dars</b></div>
+     <div class="item"><span>5 daqiqa</span><b>🧠 Lug‘at</b></div>
+     <div class="item"><span>5 daqiqa</span><b>✍️ Grammatika</b></div>
+     <div class="item"><span>5 daqiqa</span><b>🗣 Tinglash va gapirish</b></div>
+     <div class="item" style="grid-column:1/-1"><span>5 daqiqa</span><b>🎯 Yakuniy test va xatolarni takrorlash</b></div>
+    </div>
+    <p class="small">Har kuni 30 daqiqa muntazam shug‘ullaning. Ovozli mashqlar qurilmangiz brauzer imkoniyatlariga bog‘liq.</p>
+    <div class="eyebrow" style="margin-top:18px">Sizning 300 kunlik o‘quv rejangiz</div>
+    <div class="status wait" id="memorySummary" style="margin-top:10px">O‘quv reja yuklanmoqda…</div>
    </div>
-   <p class="small">Har kuni oz-ozdan, lekin muntazam mashq qiling. Ovozli mashqlar qurilmangiz brauzer imkoniyatlariga bog‘liq.</p>
-  </div>
+  </details>
   <div class="status" style="margin-top:15px">🎓 Ro‘yxatdan o‘tishingiz tasdiqlangan. Keyingi qadam — bilim darajangizni aniqlash va sizga mos individual darslarni boshlash.</div>
   <a class="action" href="placement.html?v=20261207e">Darajani aniqlash testiga o‘tish</a>
   <a class="action" href="lesson.html?v=20261208vocab1">📚 Bugungi individual darsni boshlash</a>
   <a class="action" href="vocabulary.html?v=20261208vocab1">📖 Shaxsiy aqlli lug‘atim</a>
   <a class="action" href="lesson.html?mode=review&v=20261208vocab1">🧠 Xatolarimni takrorlash</a>
   <a class="action" href="chat.html?v=20261208scenarios1">🤖 AI Mentor bilan suhbat</a>
-  <div class="status wait" id="memorySummary" style="margin-top:14px">AI Ustoz xotirasi yuklanmoqda…</div>
   <section class="panel" id="insightsPanel" style="margin:14px 0;background:#0d1b2e;border-color:#36516f">
    <div class="eyebrow">Shaxsiy rivojlanish markazi</div>
    <div class="insight-grid">
